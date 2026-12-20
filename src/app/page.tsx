@@ -549,42 +549,57 @@ export default function Home() {
 
           {!sent && (
             <>
-              <input
-                className="w-full border-2.5 border-ink rounded-[16px] p-3 mb-3 text-sm font-bold bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
-                placeholder="Your name"
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              />
+              <div className="mb-3">
+                <label className="block text-xs font-bold text-ink mb-1">Your name</label>
+                <input
+                  className="w-full border-2.5 border-ink rounded-[16px] p-3 text-sm font-bold bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
+                  placeholder="Your name"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                />
+              </div>
               {role === "bakery" && (
                 <>
-                  <input
-                    className="w-full border-2.5 border-ink rounded-[16px] p-3 mb-3 text-sm font-bold bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
-                    placeholder="Bakery name"
-                    value={bakeryFields.businessName}
-                    onChange={(e) => setBakeryFields({ ...bakeryFields, businessName: e.target.value })}
-                  />
-                  <input
-                    className="w-full border-2.5 border-ink rounded-[16px] p-3 mb-3 text-sm font-bold bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
-                    placeholder="WhatsApp number"
-                    value={bakeryFields.whatsapp}
-                    onChange={(e) => setBakeryFields({ ...bakeryFields, whatsapp: e.target.value })}
-                  />
+                  <div className="mb-3">
+                    <label className="block text-xs font-bold text-ink mb-1">Bakery name</label>
+                    <input
+                      className="w-full border-2.5 border-ink rounded-[16px] p-3 text-sm font-bold bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
+                      placeholder="Bakery name"
+                      value={bakeryFields.businessName}
+                      onChange={(e) => setBakeryFields({ ...bakeryFields, businessName: e.target.value })}
+                    />
+                  </div>
+                  <div className="mb-3">
+                    <label className="block text-xs font-bold text-ink mb-1">WhatsApp number</label>
+                    <input
+                      className="w-full border-2.5 border-ink rounded-[16px] p-3 text-sm font-bold bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
+                      placeholder="WhatsApp number"
+                      value={bakeryFields.whatsapp}
+                      onChange={(e) => setBakeryFields({ ...bakeryFields, whatsapp: e.target.value })}
+                    />
+                  </div>
                 </>
               )}
               {role === "hungry" && (
-                <input
-                  className="w-full border-2.5 border-ink rounded-[16px] p-3 mb-3 text-sm font-bold bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
-                  placeholder="Email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
+                <div className="mb-3">
+                  <label className="block text-xs font-bold text-ink mb-1">Email address</label>
+                  <input
+                    className="w-full border-2.5 border-ink rounded-[16px] p-3 text-sm font-bold bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
+                    placeholder="Email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </div>
               )}
-              <input
-                className="w-full border-2.5 border-ink rounded-[16px] p-3 mb-3 text-sm font-bold bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
-                placeholder="Area"
-                value={formData.area}
-                onChange={(e) => setFormData({ ...formData, area: e.target.value })}
-              />
+              <div className="mb-3">
+                <label className="block text-xs font-bold text-ink mb-1">Area</label>
+                <input
+                  className="w-full border-2.5 border-ink rounded-[16px] p-3 text-sm font-bold bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
+                  placeholder="Area"
+                  value={formData.area}
+                  onChange={(e) => setFormData({ ...formData, area: e.target.value })}
+                />
+              </div>
               <input
                 type="text"
                 className="hidden"
