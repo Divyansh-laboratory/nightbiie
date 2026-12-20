@@ -1,0 +1,7 @@
+npm notice run nightbite@0.1.0 npx
+npm notice run ^"next^" start -p 3000
+▲ Next.js 16.5.3
+- Local:         http://localhost:3000
+- Network:       http://192.168.56.1:3000
+✓ Ready in 386ms
+✓ Running next.config.ts took 78ms
