@@ -24,7 +24,7 @@ export function EconLoop() {
               className={`cursor-pointer rounded-2xl border p-4 text-center transition-all ${
                 isActive
                   ? "border-mint bg-mint/10 text-mint shadow-lg"
-                  : "border-hairline bg-night/50 text-inkMuted hover:text-ink"
+                  : "border-ink bg-night/50 text-inkMuted hover:text-ink"
               }`}
             >
               <div className="text-xs font-bold uppercase tracking-wider mb-1 text-amber">
@@ -36,7 +36,7 @@ export function EconLoop() {
         })}
       </div>
 
-      <div className="rounded-2xl border border-hairline bg-night p-6 text-center">
+      <div className="rounded-2xl border-2 border-ink bg-night p-6 text-center">
         <h4 className="text-base font-bold text-ink mb-2">
           {steps[activeIndex]}
         </h4>

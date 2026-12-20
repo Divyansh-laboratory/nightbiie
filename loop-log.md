@@ -98,3 +98,21 @@
 - Footer is ink-bordered but otherwise still a plain block (no sticker-card body treatment).
 - `border-amber`/`text-amber`/`bg-amber` are not @theme tokens (only `.text-amber`→peach legacy mapping exists); used in a few hover states — left as-is per restyle-matches rule, revisit if amber styling proves to be a no-op.
 
+### Iteration 6 (2026-12-20)
+**Differences found (vs SPEC.md, from code inspection of remaining hairline-border deviations):**
+1. Hero eyebrow badge (page.tsx line 84): `border border-hairline` hairline edge instead of sticker/ink treatment.
+2. EconLoop inactive node boxes: `border-hairline` inner boxes clashing with the 2px-ink sticker language.
+3. EconLoop inner status box: `border border-hairline` hairline edge instead of `border-2 border-ink`.
+
+**Fixed (border upgrades only; no copy, token, or layout changes):**
+- page.tsx: hero eyebrow badge `border border-hairline` → `border-2 border-ink`.
+- EconLoop.tsx: inactive node boxes `border-hairline` → `border-ink` (keeps the base `border` width, matching the active branch's `border-mint` convention).
+- EconLoop.tsx: inner status box `border border-hairline` → `border-2 border-ink`.
+
+**Build:** passed (10 routes). Committing on master.
+
+**Still differs:**
+- ClosingClock inner status box, preview button, and progress bar track still use hairline borders (`border border-hairline`, `bg-hairline`) — not selected this iteration (only 3 fixes allowed).
+- Contact page, Header, Button, and other non-homepage pages retain hairline styling (out of home-page scope).
+- Footer is ink-bordered but otherwise still a plain block (no sticker-card body treatment).
+

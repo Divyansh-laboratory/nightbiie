@@ -81,7 +81,7 @@ export default function Home() {
       <section className="relative pt-32 sm:pt-40 pb-20 sm:pb-32 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto text-center space-y-8">
           <FadeUp>
-            <span className="inline-block rounded-full bg-night-soft border border-hairline px-4 py-1.5 text-xs font-mono uppercase tracking-[0.2em] text-ink-soft mb-2">
+            <span className="inline-block rounded-full bg-night-soft border-2 border-ink px-4 py-1.5 text-xs font-mono uppercase tracking-[0.2em] text-ink-soft mb-2">
               {hero.eyebrow}
             </span>
           </FadeUp>
