@@ -197,6 +197,13 @@ body {
   to { transform: translateX(-50%); }
 }
 
+.animate-marquee {
+  animation: marquee 26s linear infinite;
+}
+@keyframes marquee-26s {
+  to { transform: translateX(-50%); }
+}
+
 /* ----------------------------------------------------------------
    Reduced-motion: kill parallax, marquee, smooth scroll
 ---------------------------------------------------------------- */
