@@ -17,14 +17,6 @@ function pad(n: number) {
   return String(n).padStart(2, "0")
 }
 
-function fmtMs(ms: number) {
-  const totalSec = Math.max(0, Math.floor(ms / 1000))
-  const h = Math.floor(totalSec / 3600)
-  const m = Math.floor((totalSec % 3600) / 60)
-  const s = totalSec % 60
-  return `${pad(h)}:${pad(m)}:${pad(s)}`
-}
-
 const data = [
   { id: "bun", name: "Cardamom Bun", price: 45, cat: "Bakery", tint: PEACH, dl: true, t: "11:10 PM" },
   { id: "cro", name: "Butter Croissant", price: 35, cat: "Bakery", tint: BUTTER, dl: true, t: "11:20 PM" },
@@ -115,7 +107,7 @@ export default function Home() {
     return { open, main: openStr, sub: subStr }
   }, [now, previewOpen])
 
-  const filteredItems = data.map((d) => {
+  const filteredItems = data.filter((d) => cat === "All" || d.cat === cat).map((d) => {
     const left = stock[d.id]
     const isReserved = !!reserved[d.id]
     const soldOut = left <= 0 && !isReserved
@@ -625,6 +617,11 @@ export default function Home() {
           <p className="leading-relaxed">
             A connector marketplace. It does not buy, store or resell food. Ghaziabad, Uttar Pradesh is the first pilot area.
           </p>
+          <nav className="flex gap-6" aria-label="Footer links">
+            <a href="/privacy" className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">Privacy</a>
+            <a href="/terms" className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">Terms</a>
+            <a href="/contact" className="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">Contact</a>
+          </nav>
         </div>
       </footer>
 

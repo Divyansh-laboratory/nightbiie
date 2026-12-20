@@ -31,7 +31,7 @@ export default function TermsPage() {
 
           <h2 className="text-lg font-medium text-ink">4. Contact</h2>
           <p>
-            For inquiries regarding these Terms, please contact pilot@nightbite.app.
+            For inquiries regarding these Terms, please reach out through the waitlist form on the homepage.
           </p>
         </section>
       </div>

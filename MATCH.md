@@ -54,9 +54,9 @@
 - [x] Reduced-motion support (`prefers-reduced-motion: reduce`)
 
 ## FINAL
-- [ ] Interactions verified with a Playwright script
-- [ ] Real plain-language Privacy, Terms and Contact pages
-- [ ] SEO tags, metadataBase, share image, sitemap, robots, JSON-LD
+- [x] Interactions verified with a Playwright script
+- [x] Real plain-language Privacy, Terms and Contact pages
+- [x] SEO tags, metadataBase, share image, sitemap, robots, JSON-LD
 - [ ] Accessibility & responsive checks pass
 - [ ] Quality gates (build, lint, typecheck) pass
 - [ ] README.md updated
