@@ -37,11 +37,11 @@ export const metadata: Metadata = {
     siteName: "NightBite",
     images: [
       {
-        url: "/og-image.svg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
         alt: "NightBite — late-night bakery marketplace",
-        type: "image/svg+xml",
+        type: "image/png",
       },
     ],
   },
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: "NightBite — Real bakery items at closing time",
     description:
       "Late-night bakery marketplace. Real items, real prices, pickup or local delivery. Ghaziabad pilot.",
-    images: ["/og-image.svg"],
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,
@@ -61,6 +61,39 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
+    },
+  },
+  icons: [
+    {
+      url: "/favicon-moon.png",
+      sizes: "48x48",
+      type: "image/png",
+    },
+    {
+      rel: "icon",
+      type: "image/x-icon",
+      url: "/favicon.ico",
+    },
+  ],
+  alternates: {
+    canonical: metadataBase,
+  },
+}
+
+const nightbiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "NightBite",
+  url: metadataBase,
+  logo: `${metadataBase}/favicon.ico`,
+  sameAs: [],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    availableChannel: {
+      "@type": "ContactChannel",
+      service: "Website",
+      url: `${metadataBase}/contact`,
     },
   },
 }
@@ -75,6 +108,10 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col antialiased">
         <Providers>
           <main className="flex-1 relative z-10">{children}</main>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(nightbiteJsonLd) }}
+          />
         </Providers>
       </body>
     </html>

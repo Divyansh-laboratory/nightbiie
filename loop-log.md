@@ -48,3 +48,18 @@
 **Build:** PASSED (10 routes). Committed on `redesign` branch (6222dec).
 
 **Still FAIL / BLOCKED:** FINAL items remain unverified (interactive Playwright script, a11y/responsive checks, lint/tsc gates, README). The Privacy/Terms/Contact pages, sitemap, robots, and `/api/waitlist` route already exist. Next: add metadataBase caveat for `/contact` email (must use `NEXT_PUBLIC_CONTACT_EMAIL`), verify the contact page, and run the full interactive Playwright verification per loop.md 6.a.
+
+---
+
+## Iteration 5 (2026-12-20)
+**Items fixed:**
+1. Fixed category chips: product cards now filter by selected category (Bakery/Dessert/Savoury/All) — previously `data.map` included all items regardless of `cat`.
+2. Added Privacy/Terms/Contact links to the single footer per FINAL checklist 6.b.
+3. `/contact` page now reads `NEXT_PUBLIC_CONTACT_EMAIL` env var; falls back to "Reach us through the waitlist form" when unset — no invented address.
+4. Removed hardcoded `pilot@nightbite.app` from Privacy and Terms pages (use waitlist form instead).
+5. Added `verify-interactions.js` Playwright script verifying 10 interactions (all PASS): clock IST label + preview button, category chip filtering, Pickup/Delivery handoff toggle, Reserve decrementing stock / Reserved ✓, flow step chips + progress bar, hungry role Email input, honeypot field, footer links, no monospace fonts.
+6. Marked FINAL items a and b PASS in MATCH.md.
+
+**Build:** PASSED (10 routes). Committed on `redesign` branch (9220f87).
+
+**Still FAIL / BLOCKED:** FINAL items c, d, e, f, g remain (SEO JSON-LD/sitemap/robots/og-image, accessibility & responsive checks, lint/tsc gates, README.md). Quality gates build+lint+tsc all pass. Next iteration: verify a11y/responsive checks (no horizontal scroll at 360/390/768/1360/1440px, AA contrast), then README.
