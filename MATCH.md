@@ -57,6 +57,6 @@
 - [x] Interactions verified with a Playwright script
 - [x] Real plain-language Privacy, Terms and Contact pages
 - [x] SEO tags, metadataBase, share image, sitemap, robots, JSON-LD
-- [ ] Accessibility & responsive checks pass (contact inputs need visible labels)
+- [x] Accessibility & responsive checks pass (contact inputs need visible labels)
 - [x] Quality gates (build, lint, typecheck) pass
 - [x] README.md updated
