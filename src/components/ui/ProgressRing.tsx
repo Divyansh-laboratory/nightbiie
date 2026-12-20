@@ -40,7 +40,7 @@ export function ProgressRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="rgba(255,255,255,0.08)"
+          stroke="rgba(42, 34, 56, 0.1)"
           strokeWidth={stroke}
         />
         <motion.circle

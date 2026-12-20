@@ -24,9 +24,20 @@
 
 **Build:** passed (8 routes). Committed.
 
+### Iteration 2 (2026-12-20)
+**Differences found (vs SPEC.md, from fresh iteration 2 screenshots):**
+1. CamelCase `bg-nightSoft` and opacity variants in demo components (PilotTracker, PhoneDemo, etc.) rendered transparent/unstyled on pastel background.
+2. `text-night` used across components had no pastel color mapping.
+3. ProgressRing SVG progress stroke used near-white (`rgba(255,255,255,0.08)`) which was invisible against the white card surface.
+
+**Fixed:**
+- globals.css: added explicit `.bg-nightSoft`, `.text-night`, and `.bg-night-soft/NN` mappings to map to `--color-surface` and soft surface mixes.
+- ProgressRing.tsx: updated progress track stroke to `rgba(42, 34, 56, 0.1)` for clear contrast on white card backgrounds.
+
+**Build:** passed (8 routes). Committed.
+
 **Still differs:**
-- Demo components (EconLoop, ExpansionMap, MerchantStepper, PhoneDemo, PilotTracker) use CamelCase `bg-nightSoft` and `bg-night/NN` opacity variants with no pastel override — they render transparent/unstyled on pastel surfaces.
-- Header/footer sticky `bg-night/80|/95` opacity variants also unmapped.
 - Inner elements (e.g. `rounded-lg bg-night-soft` boxes, marquee strip) still use hairline-border style rather than sticker style.
-- `text-mint` used for checkmarks/steps — low contrast on white.
-- Footer on homepage is a plain `bg-night` block (now white) without sticker treatment.
+- `text-mint` used for checkmarks/steps on white background has lower contrast than desired.
+- Footer on homepage is a plain block without full sticker treatment.
+
