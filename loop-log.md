@@ -78,3 +78,23 @@
 - Contact page, Header, Button, and other non-homepage pages retain hairline styling (out of home-page scope).
 - Footer is now ink-bordered but otherwise still a plain block (no sticker-card body treatment).
 
+### Iteration 5 (2026-12-20)
+**Differences found (vs SPEC.md, re-grounded from SPEC text; section seams + inner demo boxes):**
+1. SPEC line 45 "Background divider — wavy SVG filled with `#FFF8EE`" was not implemented: all five tinted sections (market, principles, economics, defensibility, join) used straight `border-y border-hairline` / `border-t border-hairline` seams, and the dead `.wavy-divider` class in globals.css was never used.
+2. MerchantStepper step cards used 1px `border border-hairline` inner boxes, clashing with the 2px-ink sticker language added in iteration 4.
+3. PhoneDemo listing cards used 1px `border border-hairline` inner boxes, same clash.
+
+**Fixed:**
+- globals.css: added `.wavy-divider-top` (cream fill top-anchored, wave path closed `L1200,0 Z`) to complement `.wavy-divider` (cream fill bottom-anchored).
+- page.tsx: removed straight `border-y`/`border-t border-hairline` from all five tinted sections; inserted `<div className="wavy-divider-top" />` at each tinted section's top seam and `<div className="wavy-divider" />` at each bottom seam except join (last tinted section, top only).
+- MerchantStepper.tsx: step cards `border border-hairline` → `border-2 border-ink`; inactive branch `border-hairline` → `bg-night/40 hover:border-amber/40` (active keeps `border-amber bg-night/80 shadow-lg`).
+- PhoneDemo.tsx: listing cards `border border-hairline` → `border-2 border-ink` (hover `border-amber/40` kept).
+
+**Build:** passed (10 routes). Committed `3c77e78` (+ this log entry).
+
+**Still differs:**
+- EconLoop inner node boxes and ClosingClock inner status box still use hairline borders (inner-box language not yet upgraded).
+- Contact page, Header, Button, and other non-homepage pages retain hairline styling (out of home-page scope).
+- Footer is ink-bordered but otherwise still a plain block (no sticker-card body treatment).
+- `border-amber`/`text-amber`/`bg-amber` are not @theme tokens (only `.text-amber`→peach legacy mapping exists); used in a few hover states — left as-is per restyle-matches rule, revisit if amber styling proves to be a no-op.
+
