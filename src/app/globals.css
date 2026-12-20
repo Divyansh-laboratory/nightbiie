@@ -142,12 +142,6 @@ body {
 .text-amber {
   color: var(--color-peach) !important;
 }
-.bg-nightSoft {
-  background: var(--color-surface) !important;
-}
-.text-night {
-  color: var(--color-ink) !important;
-}
 .bg-night-soft\/40 {
   background: color-mix(in srgb, var(--color-surface) 40%, var(--color-bg)) !important;
 }

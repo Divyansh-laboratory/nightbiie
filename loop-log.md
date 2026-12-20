@@ -41,3 +41,22 @@
 - `text-mint` used for checkmarks/steps on white background has lower contrast than desired.
 - Footer on homepage is a plain block without full sticker treatment.
 
+### Iteration 3 (2026-12-20)
+**Differences found (vs SPEC.md, from fresh iteration 3 desktop + mobile screenshots):**
+1. `sticker-card-soft/40` is not a valid CSS class (Tailwind slash opacity on a custom class produces no rule), so the Problem section cards and First Test metrics card rendered with no sticker outline/shadow while every other card has it.
+2. `text-mint` checkmarks in the Product Principles lists and the Economics loop step labels rendered mint (#CDF1E2) on white sticker cards — near-invisible.
+3. The "Note on 20% fee" inner box in Economics still used hairline styling (`rounded-lg bg-night-soft border-hairline`) instead of sticker language.
+
+**Fixed:**
+- page.tsx: Problem cards and First Test metrics card `sticker-card-soft/40` → `sticker-card`.
+- page.tsx: Principles checkmarks `text-mint` → `text-ink`; Economics loop step labels `text-mint` → `text-ink-soft`.
+- page.tsx: "Note on 20% fee" inner box → `rounded-2xl border-2 border-ink bg-mint/40 shadow-[0_4px_0_#2A2238]` (copy unchanged).
+- globals.css: removed a duplicate `.bg-nightSoft` / `.text-night` definition.
+
+**Build:** passed (8 routes). Committed.
+
+**Still differs:**
+- Homepage footer is a plain block without full sticker treatment.
+- Marquee strip still hairline-bordered (`border-y border-hairline`) instead of sticker/ink treatment.
+- Other inner hairline-styled boxes in demo components (Pending / not selected for this iteration).
+

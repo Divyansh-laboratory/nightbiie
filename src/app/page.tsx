@@ -156,7 +156,7 @@ export default function Home() {
             <div className="grid md:grid-cols-3 gap-6">
               {problem.cards.map((card) => (
                 <FadeUp key={card.id}>
-                  <div className="sticker-card-soft/40 p-6 sm:p-8 h-full flex flex-col justify-between">
+                  <div className="sticker-card p-6 sm:p-8 h-full flex flex-col justify-between">
                     <div>
                       <div className="text-xs font-mono text-amber uppercase tracking-wider mb-2">{card.title}</div>
                       <p className="text-sm text-ink-soft leading-relaxed">{card.body}</p>
@@ -250,7 +250,7 @@ export default function Home() {
                   <ul className="space-y-3">
                     {principles.customer.map((item, i) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-ink-soft">
-                        <span className="text-mint font-mono mt-0.5">✓</span>
+                        <span className="text-ink font-mono mt-0.5">✓</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -264,7 +264,7 @@ export default function Home() {
                   <ul className="space-y-3">
                     {principles.bakery.map((item, i) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-ink-soft">
-                        <span className="text-mint font-mono mt-0.5">✓</span>
+                        <span className="text-ink font-mono mt-0.5">✓</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -337,9 +337,9 @@ export default function Home() {
                   <div className="sticker-card p-6 sm:p-8">
                     <h3 className="text-lg font-medium text-ink mb-2">Sustainable Unit Economics</h3>
                     {economics.loop.steps.map((step, i) => (
-                      <div key={i} className="text-xs font-mono text-mint uppercase">{step}</div>
+                      <div key={i} className="text-xs font-mono text-ink-soft uppercase">{step}</div>
                     ))}
-                    <div className="p-3 rounded-lg bg-night-soft border border-hairline">
+                    <div className="p-3 rounded-2xl border-2 border-ink bg-mint/40 shadow-[0_4px_0_#2A2238]">
                       <p className="text-xs text-amber font-mono">
                         Note on 20% fee: {economics.planningAssumption}
                       </p>
@@ -425,7 +425,7 @@ export default function Home() {
             <div className="grid md:grid-cols-3 gap-6 mb-16">
               {firstTest.metrics.map((m) => (
                 <FadeUp key={m.id}>
-                  <div className="sticker-card-soft/40 p-6 sm:p-8 text-center">
+                  <div className="sticker-card p-6 sm:p-8 text-center">
                     <div className="text-3xl font-mono tabular-nums text-ink mb-1">{m.value}</div>
                     <div className="text-sm font-medium text-ink-soft">{m.label}</div>
                     <div className="text-[11px] text-inkMuted mt-1">{m.note}</div>
