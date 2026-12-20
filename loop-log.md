@@ -60,3 +60,21 @@
 - Marquee strip still hairline-bordered (`border-y border-hairline`) instead of sticker/ink treatment.
 - Other inner hairline-styled boxes in demo components (Pending / not selected for this iteration).
 
+### Iteration 4 (2026-12-20)
+**Differences found (vs SPEC.md, from fresh iteration 4 desktop + mobile screenshots, stale server rebuilt first):**
+1. Marquee strip (page.tsx) was a 1px hairline band (`border-y border-hairline`) while every other section now uses sticker/ink language.
+2. Homepage footer (page.tsx) top edge was a hairline `border-t border-hairline`, visually disconnected from the 2.5px-ink sticker cards above it.
+3. All seven demo/form card wrappers still used thin 1px `border border-hairline` outlines (PhoneDemo, MerchantStepper, EconLoop, ExpansionMap, PilotTracker, ClosingClock, WaitlistForm) — the most repeated thin element on the page, clashing with the sticker cards in the content sections.
+
+**Fixed (border upgrades only; no copy, token, or layout changes):**
+- page.tsx: marquee strip `border-y border-hairline` → `border-y-2 border-ink`.
+- page.tsx: footer `border-t border-hairline` → `border-t-2 border-ink`.
+- All seven demo/form wrappers `border border-hairline` → `border-2 border-ink` (PhoneDemo, MerchantStepper, EconLoop, ExpansionMap, PilotTracker, ClosingClock, WaitlistForm).
+
+**Build:** passed (10 routes). Committed `73b14fa` (+ this log entry).
+
+**Still differs:**
+- Remaining inner hairline boxes *inside* demo components (e.g. ClosingClock inner status box, EconLoop inner node boxes, MerchantStepper step cards, PhoneDemo inner screens) still use `border border-hairline`.
+- Contact page, Header, Button, and other non-homepage pages retain hairline styling (out of home-page scope).
+- Footer is now ink-bordered but otherwise still a plain block (no sticker-card body treatment).
+
