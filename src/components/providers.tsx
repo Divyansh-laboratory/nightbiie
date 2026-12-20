@@ -12,7 +12,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <Suspense fallback={children}>
-        {reduced ? null : (
+        {reduced ? children : (
           <LenisProvider>{children}</LenisProvider>
         )}
       </Suspense>

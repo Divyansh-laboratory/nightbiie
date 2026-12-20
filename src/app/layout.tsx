@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import { Fredoka, Nunito } from "next/font/google"
 import "./globals.css"
 import { Providers } from "@/components/providers"
-import { Footer } from "@/components/layout/Footer"
 
 const fredoka = Fredoka({
   variable: "--font-fredoka",
@@ -73,7 +72,6 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col antialiased">
         <Providers>
           <main className="flex-1 relative z-10">{children}</main>
-          <Footer />
         </Providers>
       </body>
     </html>
