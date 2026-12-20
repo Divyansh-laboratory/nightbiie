@@ -163,39 +163,19 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-bg text-ink flex flex-col font-[var(--font-nunito)] overflow-x-hidden">
-      {/* Nav */}
-      <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b border-ink bg-ink/80 backdrop-blur-md px-4 sm:px-6 py-1.5 transition-colors">
-        <div className="flex items-center justify-between w-full px-2 sm:px-0">
+      {/* Nav — floating white pill per design.html */}
+      <header className="flex items-center justify-between gap-12 p-6 md:p-12 max-w-[1360px] mx-auto w-full sticky top-4 z-40">
+        <div className="flex items-center gap-4 bg-white border-2.5 border-ink rounded-full px-5 py-2 shadow-[0_5px_0_#2A2238]">
           <Link href="#" className="flex items-center gap-2">
             <Logo />
           </Link>
-          <nav className="hidden sm:flex items-center gap-6 font-[var(--font-nunito)] text-sm text-ink">
-            {CATS.map((c) => (
-              <Link
-                key={c}
-                href="#trays"
-                className="text-ink hover:text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
-                onClick={() => setCat(c)}
-              >
-                {c}
-              </Link>
-            ))}
-            <a href="#join" className="text-ink hover:text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">
-              Join the pilot
-            </a>
-          </nav>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              className="md:hidden p-1 rounded-full hover:bg-[#6B6377] transition-colors"
-              aria-label="Open menu"
-            >
-              <span className="block h-[1px] w-5 text-inkMuted mb-1.5"></span>
-              <span className="block h-[1px] w-5 text-inkMuted mb-1.5"></span>
-              <span className="block h-[1px] w-5 text-inkMuted"></span>
-            </button>
-          </div>
         </div>
+        <a
+          href="#join"
+          className="inline-block cursor-pointer font-[800_16px_'Nunito',sans-serif] px-5 py-3 border-2.5 border-ink shadow-[0_5px_0_#2A2238] rounded-full bg-[#FF6B8B] text-ink hover:bg-[#FF4F77] hover:translate-y-[2px] hover:shadow-[0_3px_0_#2A2238] active:translate-y-[5px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
+        >
+          Join the pilot
+        </a>
       </header>
 
       {/* Hero */}
@@ -211,7 +191,7 @@ export default function Home() {
             </span>{" "}
             last 30 minutes.
           </h1>
-          <p className="text-lg leading-relaxed max-w-md mb-6 text-ink">
+          <p className="text-[20px] leading-relaxed max-w-md mb-6 text-ink">
             Real bakery items, priced and counted by the bakery. Still warm. Still good. Pickup first, delivery where it works locally.
           </p>
           <div className="flex gap-4 flex-wrap">
@@ -245,7 +225,7 @@ export default function Home() {
               OPEN LATE
             </text>
           </svg>
-          <div className="w-full max-w-md border-2.5 border-ink bg-white rounded-[28px] p-5 shadow-[0_7px_0_#2A2238] flex items-center gap-4">
+          <div className="w-full max-w-md border-2.5 border-ink rounded-[28px] p-5 shadow-[0_7px_0_#2A2238] flex items-center gap-4" style={{ backgroundColor: clockState.open ? LILAC : BUTTER }}>
             <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
               <circle cx="28" cy="28" r="26" fill="#fff" stroke={PLUM} strokeWidth="2.5" />
               {clockState.open ? (
@@ -488,7 +468,7 @@ export default function Home() {
               items: ["No blind bags.", "No warehouse.", "No NightBite inventory purchases."],
             },
           ].map((panel) => (
-            <div key={panel.title} className="panel bg-white rounded-[32px] p-7 shadow-[0_7px_0_#2A2238] border-2.5 border-ink flex flex-col min-w-[300px] max-w-md">
+            <div key={panel.title} className="panel rounded-[32px] p-7 shadow-[0_7px_0_#2A2238] border-2.5 border-ink flex flex-col min-w-[300px] max-w-md" style={{ backgroundColor: panel.bg }}>
               <h3 className="font-[var(--font-fredoka)] text-lg font-bold text-ink mb-3">{panel.title}</h3>
               <div className="text-lg leading-relaxed text-ink space-y-2">
                 {panel.items.map((item, i) => (
