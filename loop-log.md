@@ -6,6 +6,6 @@
 - Replaced the old home page (`src/app/page.tsx`) with a faithful port of the redesign spec.
 - Implemented background #FFF8EE, sticker card/button styles, and all 11 sections per `design.html`.
 - Preserved honesty rules: Pilot tracker "0 / 15", 0 orders, "—", and 20% share assumption.
-- Build Status: PENDING
+- Build Status: PASSED (10 routes).
 
 ---
