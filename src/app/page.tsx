@@ -62,6 +62,8 @@ export default function Home() {
   const [formData, setFormData] = useState({ name: "", area: "", hp: "" })
   const [bakeryFields, setBakeryFields] = useState({ businessName: "", whatsapp: "" })
   const [email, setEmail] = useState("")
+  const [stock, setStock] = useState<Record<string, number>>({ bun: 12, cro: 8, loaf: 3, brown: 6, tart: 4, puff: 9 })
+  const [reserved, setReserved] = useState<Record<string, boolean>>({})
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000)
@@ -114,8 +116,10 @@ export default function Home() {
   }, [now, previewOpen])
 
   const filteredItems = data.map((d) => {
-    const left = { bun: 12, cro: 8, loaf: 3, brown: 6, tart: 4, puff: 9 }[d.id] as number
-    const got = false
+    const left = stock[d.id]
+    const isReserved = !!reserved[d.id]
+    const soldOut = left <= 0 && !isReserved
+    const canReserve = left > 0 && !isReserved
     return {
       name: d.name,
       price: `₹${d.price}`,
@@ -133,10 +137,14 @@ export default function Home() {
       isBrown: d.id === "brown",
       isTart: d.id === "tart",
       isPuff: d.id === "puff",
-      canReserve: left > 0 && !got,
-      isReserved: got,
-      soldOut: left <= 0 && !got,
-      reserve: () => {},
+      canReserve,
+      isReserved,
+      soldOut,
+      reserve: () => {
+        if (!canReserve) return
+        setReserved((prev) => ({ ...prev, [d.id]: true }))
+        setStock((prev) => ({ ...prev, [d.id]: prev[d.id] - 1 }))
+      },
     }
   })
 
@@ -244,7 +252,7 @@ export default function Home() {
               <div className="font-[var(--font-fredoka)] text-xl font-bold text-ink">
                 {clockState.main}
               </div>
-              <div className="text-sm text-inkMuted">{clockState.sub}</div>
+              <div className="text-sm font-bold text-ink">{clockState.sub}</div>
             </div>
             <button
               className="cursor-pointer rounded-full bg-white border-2 border-ink px-3 py-1.5 text-xs font-bold hover:border-[#6B6377] hover:text-ink"
@@ -473,7 +481,7 @@ export default function Home() {
               <div className="text-lg leading-relaxed text-ink space-y-2">
                 {panel.items.map((item, i) => (
                   <div key={i} className="flex items-start gap-2">
-                    <span className="text-ink font-mono">✓</span>
+                    <span className="text-ink font-bold">✓</span>
                     <span>{item}</span>
                   </div>
                 ))}
@@ -507,7 +515,7 @@ export default function Home() {
                 <div className="text-sm font-bold text-ink">Repeat use</div>
               </div>
             </div>
-            <p className="text-sm text-inkMuted mt-4">
+            <p className="text-sm font-bold text-ink mt-4">
               Honest status: the pilot has not started. The tracker will not pretend otherwise.
             </p>
           </div>

@@ -3,6 +3,11 @@ import { Fredoka, Nunito } from "next/font/google"
 import "./globals.css"
 import { Providers } from "@/components/providers"
 
+const metadataBase =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ||
+  "http://localhost:3000"
+
 const fredoka = Fredoka({
   variable: "--font-fredoka",
   subsets: ["latin"],
@@ -16,15 +21,13 @@ const nunito = Nunito({
 })
 
 export const metadata: Metadata = {
+  metadataBase,
   title: {
     template: "%s | NightBite",
     default: "NightBite — Late-night bakery marketplace, Ghaziabad pilot",
   },
   description:
     "NightBite connects hungry neighbours with real bakery items fresh from the counter at closing time. No blind bags, no warehouse, no NightBite inventory. Join the Ghaziabad pilot: order 9:30 PM–11:30 PM, choose pickup or local delivery where it works locally.",
-  alternates: {
-    canonical: "https://nightbite.example.in/",
-  },
   openGraph: {
     title: "NightBite — Real bakery items, straight from the counter at closing",
     description:
