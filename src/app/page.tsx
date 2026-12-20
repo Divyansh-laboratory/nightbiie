@@ -286,7 +286,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs font-mono text-inkMuted mt-6 pt-4 border-t border-hairline">
+              <p className="text-xs font-mono text-inkMuted mt-6 pt-4 border-t-2 border-ink">
                 {principles.guardrailsNote}
               </p>
             </div>

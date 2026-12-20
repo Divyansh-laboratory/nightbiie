@@ -96,7 +96,7 @@ export function ClosingClock({
           type="button"
           onClick={() => setPreviewOpen((v) => !v)}
           aria-pressed={previewOpen}
-          className="rounded-full border border-hairline px-3 py-1.5 text-xs font-medium text-ink-soft hover:border-ink-soft hover:text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
+          className="rounded-full border-2 border-ink px-3 py-1.5 text-xs font-medium text-ink-soft hover:border-ink-soft hover:text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
         >
           {previewOpen ? "Exit preview" : "Preview open state"}
         </button>
@@ -156,7 +156,7 @@ function WindowProgress({
         <span>11:30 PM</span>
       </div>
       <div
-        className="relative h-1 rounded-full bg-hairline overflow-hidden"
+        className="relative h-1 rounded-full bg-ink/20 overflow-hidden"
         role="progressbar"
         aria-valuenow={Math.round(pct)}
         aria-valuemin={0}

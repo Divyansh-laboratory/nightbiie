@@ -98,6 +98,25 @@
 - Footer is ink-bordered but otherwise still a plain block (no sticker-card body treatment).
 - `border-amber`/`text-amber`/`bg-amber` are not @theme tokens (only `.text-amber`→peach legacy mapping exists); used in a few hover states — left as-is per restyle-matches rule, revisit if amber styling proves to be a no-op.
 
+### Iteration 7 (2026-12-20)
+**Differences found (vs SPEC.md, from code inspection of remaining hairline-border deviations after iteration 6):**
+1. ClosingClock progress bar track used `bg-hairline` — but `.bg-hairline` in globals.css only sets `border-color`, not `background-color`, so the progress bar track rendered with no visible background (broken visual in the hero widget).
+2. Product Principles guardrails note (page.tsx line 289): `border-t border-hairline` hairline edge instead of sticker/ink treatment.
+3. ClosingClock preview button: `border border-hairline` hairline edge instead of sticker/ink treatment.
+
+**Fixed (border/track upgrades only; no copy, token, or layout changes):**
+- ClosingClock.tsx: progress bar track `bg-hairline` → `bg-ink/20` (visible ink track on white card surface).
+- page.tsx: guardrails note `border-t border-hairline` → `border-t-2 border-ink`.
+- ClosingClock.tsx: preview button `border border-hairline` → `border-2 border-ink`.
+
+**Build:** passed (10 routes). Committing on master.
+
+**Still differs:**
+- Remaining inner hairline boxes inside other demo components (PhoneDemo inner screens/section dividers, MerchantStepper inactive branch card border, ExpansionMap card borders, WaitlistForm input borders, PilotTracker grid top border) still use `border border-hairline`/`border-t border-hairline`.
+- Contact page, Header, Button, and other non-homepage pages retain hairline styling (out of home-page scope).
+- Footer is ink-bordered but otherwise still a plain block (no sticker-card body treatment).
+- `border-amber`/`text-amber`/`bg-amber` are not @theme tokens (only `.text-amber`→peach legacy mapping exists); used in a few hover states — left as-is per restyle-matches rule.
+
 ### Iteration 6 (2026-12-20)
 **Differences found (vs SPEC.md, from code inspection of remaining hairline-border deviations):**
 1. Hero eyebrow badge (page.tsx line 84): `border border-hairline` hairline edge instead of sticker/ink treatment.
