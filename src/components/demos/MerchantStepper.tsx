@@ -61,10 +61,10 @@ export function MerchantStepper() {
               <div
                 key={step.id}
                 onClick={() => setActiveStep(idx)}
-                className={`cursor-pointer rounded-2xl border p-4 transition-all ${
+                className={`cursor-pointer rounded-2xl border-2 border-ink p-4 transition-all ${
                   isActive
                     ? "border-amber bg-night/80 shadow-lg"
-                    : "border-hairline bg-night/40 hover:border-hairline/80"
+                    : "bg-night/40 hover:border-amber/40"
                 }`}
               >
                 <div className="flex items-center justify-between">

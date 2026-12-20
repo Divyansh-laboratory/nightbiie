@@ -169,7 +169,8 @@ export default function Home() {
         </section>
 
         {/* ====================== 3. MARKETPLACE MOCKUP ====================== */}
-        <section id="market" className="py-20 sm:py-28 px-4 sm:px-6 bg-night-soft/20 border-y border-hairline">
+        <section id="market" className="py-20 sm:py-28 px-4 sm:px-6 bg-night-soft/20">
+          <div className="wavy-divider-top" />
           <div className="max-w-6xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
               <FadeUp>
@@ -188,6 +189,7 @@ export default function Home() {
               <PhoneDemo />
             </FadeUp>
           </div>
+          <div className="wavy-divider" />
         </section>
 
         {/* ====================== 4. WHY BAKERIES FIRST ====================== */}
@@ -228,7 +230,8 @@ export default function Home() {
         </section>
 
         {/* ====================== 5. PRODUCT PRINCIPLES ====================== */}
-        <section id="principles" className="py-20 sm:py-28 px-4 sm:px-6 bg-night-soft/40 border-y border-hairline">
+        <section id="principles" className="py-20 sm:py-28 px-4 sm:px-6 bg-night-soft/40">
+          <div className="wavy-divider-top" />
           <div className="max-w-5xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
               <FadeUp>
@@ -288,6 +291,7 @@ export default function Home() {
               </p>
             </div>
           </div>
+          <div className="wavy-divider" />
         </section>
 
         {/* ====================== 6. MERCHANT FLOW ====================== */}
@@ -313,7 +317,8 @@ export default function Home() {
         </section>
 
         {/* ====================== 7. ECONOMICS & LOCAL LIQUIDITY ====================== */}
-        <section id="economics" className="py-20 sm:py-28 px-4 sm:px-6 bg-night-soft/40 border-y border-hairline">
+        <section id="economics" className="py-20 sm:py-28 px-4 sm:px-6 bg-night-soft/40">
+          <div className="wavy-divider-top" />
           <div className="max-w-5xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
               <FadeUp>
@@ -349,6 +354,7 @@ export default function Home() {
               </div>
             </div>
           </div>
+          <div className="wavy-divider" />
         </section>
 
         {/* ====================== 8. EXPANSION & PILOT GEOGRAPHY ====================== */}
@@ -374,7 +380,8 @@ export default function Home() {
         </section>
 
         {/* ====================== 9. DEFENSIBILITY ====================== */}
-        <section id="defensibility" className="py-20 sm:py-28 px-4 sm:px-6 bg-night-soft/40 border-y border-hairline">
+        <section id="defensibility" className="py-20 sm:py-28 px-4 sm:px-6 bg-night-soft/40">
+          <div className="wavy-divider-top" />
           <div className="max-w-5xl mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
               <FadeUp>
@@ -404,6 +411,7 @@ export default function Home() {
               )}
             </div>
           </div>
+          <div className="wavy-divider" />
         </section>
 
         {/* ====================== 10. THE FIRST TEST ====================== */}
@@ -442,7 +450,8 @@ export default function Home() {
         </section>
 
         {/* ====================== 11. CONCLUSION & WAITLIST ====================== */}
-        <section id="join" className="py-20 sm:py-32 px-4 sm:px-6 bg-night-soft/40 border-t border-hairline relative">
+        <section id="join" className="py-20 sm:py-32 px-4 sm:px-6 bg-night-soft/40 relative">
+          <div className="wavy-divider-top" />
           <div className="max-w-4xl mx-auto text-center space-y-12">
             <div className="max-w-2xl mx-auto space-y-4">
               <FadeUp>

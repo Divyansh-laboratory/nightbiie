@@ -69,7 +69,7 @@ export function PhoneDemo() {
             <motion.div
               key={item.id}
               layout
-              className="rounded-2xl border border-hairline bg-night p-3.5 transition-colors hover:border-amber/40"
+              className="rounded-2xl border-2 border-ink bg-night p-3.5 transition-colors hover:border-amber/40"
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
