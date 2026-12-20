@@ -33,7 +33,7 @@ export function MerchantStepper() {
   const progressPercent = ((60 - secondsLeft) / 60) * 100
 
   return (
-    <div className="mx-auto max-w-2xl rounded-3xl border border-hairline bg-nightSoft p-6 sm:p-8 glow-mint">
+    <div className="mx-auto max-w-2xl rounded-3xl border-2 border-ink bg-nightSoft p-6 sm:p-8 glow-mint">
       <div className="flex flex-col md:flex-row items-center gap-8">
         {/* Timer Ring */}
         <div className="flex flex-col items-center justify-center shrink-0">

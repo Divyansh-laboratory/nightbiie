@@ -125,7 +125,7 @@ export default function Home() {
       </section>
 
       {/* Marquee Strip */}
-      <div className="border-y border-hairline bg-night-soft/60 py-4 overflow-hidden select-none">
+      <div className="border-y-2 border-ink bg-night-soft/60 py-4 overflow-hidden select-none">
         <div className="flex gap-8 whitespace-nowrap animate-marquee">
           {marqueeItems.concat(marqueeItems).map((item, i) => (
             <div key={i} className="flex items-center gap-8 text-xs font-mono uppercase tracking-widest text-inkMuted">
@@ -464,7 +464,7 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-hairline bg-night py-12 px-4 sm:px-6 text-center text-xs font-mono text-inkMuted space-y-4">
+      <footer className="border-t-2 border-ink bg-night py-12 px-4 sm:px-6 text-center text-xs font-mono text-inkMuted space-y-4">
         <div className="flex flex-wrap items-center justify-center gap-6">
           <Link href="/privacy" className="hover:text-ink transition-colors">Privacy Policy</Link>
           <Link href="/terms" className="hover:text-ink transition-colors">Terms of Service</Link>

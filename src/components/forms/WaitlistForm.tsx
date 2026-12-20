@@ -57,7 +57,7 @@ export function WaitlistForm() {
   }
 
   return (
-    <div className="w-full max-w-xl mx-auto rounded-2xl border border-hairline bg-night-soft/80 backdrop-blur-md p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+    <div className="w-full max-w-xl mx-auto rounded-2xl border-2 border-ink bg-night-soft/80 backdrop-blur-md p-6 sm:p-10 shadow-2xl relative overflow-hidden">
       {/* Background glow */}
       <div className="absolute -top-24 -right-24 w-48 h-48 bg-mint/10 rounded-full blur-3xl pointer-events-none" />
 

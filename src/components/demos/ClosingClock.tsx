@@ -77,7 +77,7 @@ export function ClosingClock({
 
   return (
     <div
-      className={`relative rounded-2xl border border-hairline bg-night-soft/70 p-5 sm:p-6 ${className}`}
+      className={`relative rounded-2xl border-2 border-ink bg-night-soft/70 p-5 sm:p-6 ${className}`}
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-3 flex-wrap">

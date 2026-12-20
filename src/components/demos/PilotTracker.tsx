@@ -8,7 +8,7 @@ import { ProgressRing } from "@/components/ui/ProgressRing"
  */
 export function PilotTracker() {
   return (
-    <div className="mx-auto max-w-xl rounded-3xl border border-hairline bg-nightSoft p-6 sm:p-8 text-center glow-mint">
+    <div className="mx-auto max-w-xl rounded-3xl border-2 border-ink bg-nightSoft p-6 sm:p-8 text-center glow-mint">
       <span className="inline-block rounded bg-mint/10 px-3 py-1 text-xs font-bold text-mint uppercase tracking-wider mb-2">
         {pilotTracker.title}
       </span>

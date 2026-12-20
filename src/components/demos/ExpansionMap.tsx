@@ -11,7 +11,7 @@ export function ExpansionMap() {
   const [activeTab, setActiveTab] = useState<"dense" | "locked">("dense")
 
   return (
-    <div className="mx-auto max-w-2xl rounded-3xl border border-hairline bg-nightSoft p-6 sm:p-8">
+    <div className="mx-auto max-w-2xl rounded-3xl border-2 border-ink bg-nightSoft p-6 sm:p-8">
       <div className="flex items-center justify-between mb-6">
         <div>
           <span className="text-xs font-semibold text-amber uppercase tracking-wider">

@@ -18,7 +18,7 @@ export function PhoneDemo() {
   }
 
   return (
-    <div className="relative mx-auto max-w-sm rounded-[40px] border border-hairline bg-nightSoft p-4 shadow-2xl glow-warm">
+    <div className="relative mx-auto max-w-sm rounded-[40px] border-2 border-ink bg-nightSoft p-4 shadow-2xl glow-warm">
       {/* Phone Notch / Speaker bar */}
       <div className="mx-auto mb-4 h-4 w-28 rounded-full bg-night/80 border border-hairline" />
 

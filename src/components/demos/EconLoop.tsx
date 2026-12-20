@@ -12,7 +12,7 @@ export function EconLoop() {
   const steps = economics.loop.steps
 
   return (
-    <div className="mx-auto max-w-3xl rounded-3xl border border-hairline bg-nightSoft p-6 sm:p-10 glow-warm">
+    <div className="mx-auto max-w-3xl rounded-3xl border-2 border-ink bg-nightSoft p-6 sm:p-10 glow-warm">
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         {steps.map((step, idx) => {
           const isActive = activeIndex === idx
