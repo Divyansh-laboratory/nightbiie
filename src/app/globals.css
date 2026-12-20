@@ -1,26 +1,194 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* NightBite pastel playful brand design system */
+
+@theme {
+  --color-bg: #FFF8EE;
+  --color-surface: #FFFFFF;
+  --color-peach: #FFD9C7;
+  --color-butter: #FFF0B8;
+  --color-mint: #CDF1E2;
+  --color-lilac: #E3D9FF;
+  --color-rose: #FFD2E1;
+  --color-sky: #D3E9FF;
+  --color-strawberry: #FF6B8B;
+  --color-strawberry-hover: #FF4F77;
+  --color-ink: #2A2238;
+  --color-ink-soft: #6B6377;
+  --color-ink-muted: #9E95B0;
+  --color-hairline: #E8DCD0;
+
+  --font-family-sans: var(--font-nunito), sans-serif;
+  --font-family-display: var(--font-fredoka), var(--font-nunito), sans-serif;
+  --font-family-body: var(--font-nunito), sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Playful sticker drop shadows and outlines */
+.sticker-card {
+  background: #FFFFFF;
+  border: 2.5px solid #2A2238;
+  border-radius: 32px;
+  box-shadow: 0 7px 0 #2A2238;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sticker-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 9px 0 #2A2238;
+}
+
+.sticker-button {
+  background: #FF6B8B;
+  color: #FFFFFF;
+  border: 2px solid #2A2238;
+  box-shadow: 0 5px 0 #2A2238;
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: transform 0.1s ease, background 0.2s ease, box-shadow 0.1s ease;
+}
+
+.sticker-button:hover {
+  background: #FF4F77;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 #2A2238;
+}
+
+.sticker-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 #2A2238;
+}
+
+/* Wavy dividers */
+.wavy-divider {
+  width: 100%;
+  height: 24px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 24' preserveAspectRatio='none'%3E%3Cpath d='M0,0 C150,24 350,-24 500,0 C650,24 850,-24 1000,0 C1100,12 1150,18 1200,12 L1200,24 L0,24 Z' fill='%23FFF8EE'%3E%3C/path%3E%3C/svg%3E");
+  background-size: 100% 24px;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--color-strawberry);
+}
+
+.cursor-outline {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-strawberry);
+  opacity: 0.5;
+}
+
+.cursor-dot.hovered,
+.cursor-outline.hovered {
+  width: 32px;
+  height: 32px;
+  background: var(--color-strawberry-hover);
+  border-color: var(--color-strawberry-hover);
+  opacity: 0.9;
+}
+
+/* ----------------------------------------------------------------
+   Custom utility classes for pastel theme
+---------------------------------------------------------------- */
+.bg-night {
+  background: var(--color-surface) !important;
+}
+.text-ink {
+  color: var(--color-ink) !important;
+}
+.text-ink-soft {
+  color: var(--color-ink-soft) !important;
+}
+.text-ink-muted {
+  color: var(--color-ink-muted) !important;
+}
+.border-hairline {
+  border-color: var(--color-hairline) !important;
+}
+.bg-night-soft {
+  background: var(--color-surface) !important;
+}
+
+/* Additional legacy class mappings for pastel theme */
+.text-inkMuted {
+  color: var(--color-ink-muted) !important;
+}
+.font-text {
+  font-family: var(--font-nunito) !important;
+}
+.bg-hairline {
+  border-color: var(--color-hairline) !important;
+}
+.text-amber {
+  color: var(--color-peach) !important;
+}
+.bg-night-soft\/40 {
+  background: color-mix(in srgb, var(--color-surface) 40%, var(--color-bg)) !important;
+}
+.bg-night-soft\/20 {
+  background: color-mix(in srgb, var(--color-surface) 20%, var(--color-bg)) !important;
+}
+.bg-night-soft\/60 {
+  background: color-mix(in srgb, var(--color-surface) 60%, var(--color-bg)) !important;
+}
+.bg-night-soft\/80 {
+  background: color-mix(in srgb, var(--color-surface) 80%, var(--color-bg)) !important;
+}
+
+/* ----------------------------------------------------------------
+   Focus states (keyboard navigable, AA)
+---------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid #FF6B8B;
+  outline-offset: 3px;
+}
+
+/* ----------------------------------------------------------------
+   Text-reveal headline utility
+---------------------------------------------------------------- */
+.text-reveal {
+  overflow: hidden;
+}
+.text-reveal > * {
+  display: inline-block;
+}
+
+/* ----------------------------------------------------------------
+   Marquee strip
+---------------------------------------------------------------- */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+.marquee-track {
+  display: inline-flex;
+  gap: 4rem;
+  animation: marquee 20s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ----------------------------------------------------------------
+   Reduced-motion: kill parallax, marquee, smooth scroll
+---------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .marquee-track { animation: none; }
+  .cursor-dot, .cursor-outline { display: none !important; }
 }
