@@ -21,3 +21,16 @@
 **Build:** PASSED (10 routes). Committed on `redesign` branch.
 
 **Still FAIL / BLOCKED:** remaining MATCH.md items to verify against design screenshots (hover states on cards/chips, precise radii, font sizes per element, food SVG illustrations per item, marquee repeat text, form input styling, mobile 390px layout, reduced-motion). PASS count TBD after screenshot comparison.
+
+---
+
+## Iteration 2 (2026-12-20)
+**Items fixed:**
+1. Mobile: hero section gap reduced from gap-32 to gap-16 for smaller screens
+2. Mobile: hero right-side block gap reduced to gap-4
+3. Mobile: all section padding reduced (py-20→py-12) for Trays, Merchant Flow, Product Principles, First Test sections
+4. Build passes cleanly (10 routes)
+
+**Build:** PASSED (10 routes). Committed on `redesign` branch.
+
+**Still FAIL / BLOCKED:** verify marquee animation, hover states, precise radii/font sizes, food SVGs per item, marquee text repetition, form input styling, mobile 390px horizontal overflow, reduced-motion support against design screenshots. PASS count TBD.

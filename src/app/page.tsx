@@ -179,7 +179,7 @@ export default function Home() {
       </header>
 
       {/* Hero */}
-      <section className="flex flex-wrap items-center gap-32 p-6 md:p-12 bg-gradient-to-b from-bg to-[#FFE7DA]">
+      <section className="flex flex-wrap items-center gap-16 md:gap-32 p-4 md:p-12 bg-gradient-to-b from-bg to-[#FFE7DA]">
         <div className="flex-1 min-w-[300px]">
           <span className="inline-block rounded-full bg-mint border-2 border-ink px-4 py-1.5 text-xs font-bold text-ink mb-4">
             Ghaziabad pilot area · 9:30–11:30 PM IST
@@ -209,7 +209,7 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <div className="flex-1 flex flex-col items-center gap-6">
+        <div className="flex-1 flex flex-col items-center gap-4 md:gap-6">
           <svg viewBox="0 0 360 250" width="100%" style={{ maxWidth: 440 }} aria-hidden="true">
             <circle cx="290" cy="50" r="34" fill={BUTTER} stroke={PLUM} strokeWidth="3" />
             <circle cx="302" cy="42" r="28" fill="#FFE7DA" />
@@ -265,7 +265,7 @@ export default function Home() {
       </div>
 
       {/* Trays */}
-      <section id="trays" className="py-20 px-4 sm:px-6 bg-butter">
+      <section id="trays" className="py-12 md:py-20 px-4 sm:px-6 bg-butter">
         <div className="max-w-7xl mx-auto">
           <div className="text-xs font-bold tracking-widest text-ink mb-2">
             01 · FRESH FROM THE COUNTER
@@ -371,7 +371,7 @@ export default function Home() {
       </section>
 
       {/* Merchant Flow */}
-      <section id="flow" className="py-20 px-4 sm:px-6">
+      <section id="flow" className="py-12 md:py-20 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-xs font-bold tracking-widest text-ink mb-2">
             02 · FOR BAKERIES
@@ -437,7 +437,7 @@ export default function Home() {
       </section>
 
       {/* Product Principles */}
-      <section className="py-20 px-4 sm:px-6 bg-mint">
+      <section className="py-12 md:py-20 px-4 sm:px-6 bg-mint">
         <h2 className="font-[var(--font-fredoka)] text-[clamp(34px,5vw,58px)] font-bold text-ink text-center mb-8">
           Built to protect the daytime
         </h2>
@@ -484,7 +484,7 @@ export default function Home() {
       </section>
 
       {/* The First Test */}
-      <section className="py-20 px-4 sm:px-6 bg-peach">
+      <section className="py-12 md:py-20 px-4 sm:px-6 bg-peach">
         <div className="text-xs font-bold tracking-widest text-ink mb-4">
           03 · THE FIRST TEST
         </div>
