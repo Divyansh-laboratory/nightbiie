@@ -21,10 +21,10 @@ Based on `@claude-code-loop-prompt.md` — every item must be marked **DONE**, *
 - [x] **B6** Secure session cookies; CSRF protection; password reset links expire — **N/A**. No cookies, sessions, or password-reset flows set anywhere (no `Set-Cookie` or cookie APIs in `src/`).
 
 ## C. Input, API and infrastructure
-- [ ] **C1** Server-side validation on all forms
-- [ ] **C2** Parameterized queries (no SQL injection)
-- [ ] **C3** XSS protection, including usernames
-- [ ] **C4** Upload type, content and size limits
+- [x] **C1** Server-side validation on all forms — **DONE**. `src/app/api/waitlist/route.ts` now validates: JSON body size limit (8 KiB), strict role whitelist (`customer`/`bakery`), trimmed + length-capped fields, email regex for `customer`, required `businessName` + `location` (WhatsApp) for `bakery`, optional email validation if provided for `bakery`, and honeypot trap on multiple key names (`hp_token`/`website`/`honeypot`). Client `page.tsx` now sends `name`, surfaces server error messages, and disables the submit button while submitting.
+- [x] **C2** Parameterized queries (no SQL injection) — **N/A**. No database, no SQL, no ORM, no query builders in the codebase (`grep -r "sql\|prisma\|drizzle\|knex\|sequelize\|typeorm" src/ --include="*.ts" --include="*.tsx"` returns nothing).
+- [x] **C3** XSS protection, including usernames — **ALREADY OK**. No `dangerouslySetInnerHTML` with user data in `src/`. All form values are rendered via React's auto-escaped JSX. Server route only logs sanitized/trimmed values to console.
+- [x] **C4** Upload type, content and size limits — **N/A**. No file upload endpoints exist. The only POST body is JSON capped at 8 KiB in `route.ts`.
 - [ ] **C5** Rate limiting; cap data returned per request
 - [ ] **C6** HTTPS enforced; security headers; restrictive CORS
 - [ ] **C7** Update vulnerable dependencies; remove unused packages

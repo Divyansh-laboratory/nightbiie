@@ -56,6 +56,8 @@ export default function Home() {
   const [email, setEmail] = useState("")
   const [stock, setStock] = useState<Record<string, number>>({ bun: 12, cro: 8, loaf: 3, brown: 6, tart: 4, puff: 9 })
   const [reserved, setReserved] = useState<Record<string, boolean>>({})
+  const [formError, setFormError] = useState("")
+  const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000)
@@ -144,20 +146,30 @@ export default function Home() {
     e.preventDefault()
     const body: Record<string, unknown> = {
       email: role === "hungry" ? email : "",
+      name: formData.name,
       role: role === "bakery" ? "bakery" : "customer",
       businessName: role === "bakery" ? bakeryFields.businessName : null,
       location: role === "bakery" ? bakeryFields.whatsapp : formData.area,
       hp_token: formData.hp,
     }
+    setFormError("")
+    setSubmitting(true)
     try {
       const res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       })
-      if (res.ok) setSent(true)
+      const data = await res.json().catch(() => ({}))
+      if (res.ok) {
+        setSent(true)
+      } else {
+        setFormError(data?.error || "Something didn't send. Please try again.")
+      }
     } catch {
-      // TODO: handle error gracefully
+      setFormError("Something didn't send. Please try again.")
+    } finally {
+      setSubmitting(false)
     }
   }
 
@@ -607,12 +619,16 @@ export default function Home() {
                 value={formData.hp}
                 onChange={(e) => setFormData({ ...formData, hp: e.target.value })}
               />
+              {formError && (
+                <p className="mt-3 text-sm text-amber" role="alert">{formError}</p>
+              )}
               <div className="mt-4">
                 <button
-                  className="inline-block cursor-pointer font-[800_16px_'Nunito',sans-serif] px-5 py-3 border-2.5 border-ink shadow-[0_5px_0_#2A2238] rounded-full bg-[#FF6B8B] text-ink hover:bg-[#FF4F77] hover:translate-y-[2px] hover:shadow-[0_3px_0_#2A2238] active:translate-y-[5px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
+                  className="inline-block cursor-pointer font-[800_16px_'Nunito',sans-serif] px-5 py-3 border-2.5 border-ink shadow-[0_5px_0_#2A2238] rounded-full bg-[#FF6B8B] text-ink hover:bg-[#FF4F77] hover:translate-y-[2px] hover:shadow-[0_3px_0_#2A2238] active:translate-y-[5px] active:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint disabled:opacity-50 disabled:cursor-not-allowed"
                   onClick={handleSubmit}
+                  disabled={submitting}
                 >
-                  Join the waitlist
+                  {submitting ? "Joining..." : "Join the waitlist"}
                 </button>
               </div>
             </>
