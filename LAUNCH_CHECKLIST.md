@@ -1,0 +1,79 @@
+# NightBite Pre-Launch Checklist
+
+Based on `@claude-code-loop-prompt.md` — every item must be marked **DONE**, **ALREADY OK**, **N/A**, or **BLOCKED** with one line of evidence. One commit per item.
+
+---
+
+## A. Secrets and code exposure
+- [x] **A1** No API keys or AI keys in front-end code; secrets and environment variables handled server-side — **ALREADY OK**. Only `NEXT_PUBLIC_*` vars used in client code (`layout.tsx`, `robots.ts`, `sitemap.ts`, `contact/page.tsx`, `Footer.tsx`); server-only `waitlist/route.ts` validates input but uses no secrets. `hp_token` is a honeypot field name, not a secret.
+- [x] **A2** `.env` and other sensitive files not publicly reachable or committed — **ALREADY OK**. `.gitignore` has `.env*`. `.env.local` exists locally but is untracked. `vercel-recovery-codes-divyanshgarg324@gmail.com.txt` is untracked (listed in `??` git status). No `.env*` files in `git ls-files`.
+- [ ] **A3** Scan git history for leaked secrets; list keys to revoke and replace
+- [ ] **A4** Public source maps off; comments and debug logs stripped from the build; production debug mode off
+- [ ] **A5** Business logic and AI prompts live on the server
+- [ ] **A6** Admin and unreleased features not shipped to the client; internal API docs hidden
+
+## B. Authentication and access
+- [ ] **B1** Proper authentication; passwords hashed; brute-force protection on login and codes
+- [ ] **B2** Every non-public API route requires sign-in
+- [ ] **B3** Admin routes locked down; nobody can sign up as admin
+- [ ] **B3** Changing an ID in a URL or request never exposes or deletes another user's data
+- [ ] **B5** Database access rules secured
+- [ ] **B6** Secure session cookies; CSRF protection; password reset links expire
+
+## C. Input, API and infrastructure
+- [ ] **C1** Server-side validation on all forms
+- [ ] **C2** Parameterized queries (no SQL injection)
+- [ ] **C3** XSS protection, including usernames
+- [ ] **C4** Upload type, content and size limits
+- [ ] **C5** Rate limiting; cap data returned per request
+- [ ] **C6** HTTPS enforced; security headers; restrictive CORS
+- [ ] **C7** Update vulnerable dependencies; remove unused packages
+- [ ] **C8** Log and monitor suspicious activity
+
+## D. Payments and abuse
+- [ ] **D1** Paid features and prices verified on the server; no negative quantities or edited totals
+- [ ] **D2** Payment webhook signatures verified before granting access
+- [ ] **D3** Coupons can't be reused beyond their limit, including by simultaneous requests
+
+## E. AI features and previews
+- [ ] **E1** AI ignores malicious instructions from users or submitted content, and can only reach data it needs
+- [ ] **E2** Sensitive AI actions require approval
+- [ ] **E3** Preview deployments are protected and use a separate test database
+
+## F. Real-world interruptions (where the platform applies)
+- [ ] **F1** Incoming calls, texts or alarms during payment or recording
+- [ ] **F2** Face ID failure has a passcode or other fallback
+- [ ] **F3** Accidental swipe back during sign-up keeps progress
+- [ ] **F4** Switching apps (e.g. to copy a 2FA code) or during upload
+- [ ] **F5** App killed in background, screen-time lock, returning days later
+- [ ] **F6** Audio device disconnects: don't blast through the speaker
+- [ ] **F7** Low power mode or battery dying mid-save doesn't corrupt data
+
+## G. Legal and privacy (flag for a lawyer; this is not legal advice)
+- [ ] **G1** Identify which laws apply (India DPDP, GDPR, CCPA) and secure personal data accordingly
+- [ ] **G2** Privacy policy saying what is collected and why
+- [ ] **G3** Account deletion available wherever accounts can be created
+- [ ] **G4** Trial end, price and billing date clear on the paywall
+- [ ] **G5** Consent before tracking; cookie banner; "Do Not Sell or Share" page if required
+- [ ] **G6** Accessibility (WCAG): contrast, keyboard use, screen readers, don't rely on color alone; accessibility statement
+- [ ] **G7** Terms banning copying and scraping; copyright notice. Note for me: keep dated commits, consider a trademark
+
+## H. Design polish
+- [ ] **H1** Follow the existing design system
+- [ ] **H2** Avoid generic AI look unless the design system calls for it: default gradients, stock icon sets, pure white, rainbow or purple-and-black palettes, neon, glows, grids, sparkles, glass effects, shadows everywhere, identical feature and pricing cards, bento grids, default rounded corners, colored side stripes, default fonts, checkmark bullets, emojis
+- [ ] **H3** No fake testimonials or fake terminal windows; show a real demo
+- [ ] **H4** Copy: no em-dash overuse, "it's not X, it's Y" lines, or everything-in-one-prompt filler
+- [ ] **H5** Optical alignment; consistent shade hues; tinted shadows on colored backgrounds; eased gradients
+- [ ] **H6** Button text never wraps; hanging quotation marks; highlights extend slightly past text; slashed zeros in code; readable small text
+- [ ] **H7** Visible focus ring; no horizontal scroll; `svh` units on mobile
+- [ ] **H8** Smooth animations (24fps minimum); overlapping elements fade as one group; loaders not excessive
+- [ ] **H9** Meta tags and social preview image
+
+## I. Transitions (only where the component already exists)
+- [ ] **I1** Toggle squash; hold-to-confirm that drains on early release; magnetic button
+- [ ] **I2** Tab pill glide; skeleton-to-content shimmer; button to progress bar and back
+- [ ] **I3** Menu grows from its trigger; search icon expands to field; velocity tilt on drag; liquid heart
+- [ ] **I4** Respect reduced-motion settings
+
+## Final check
+- [ ] **FINAL** Review the security items once more with fresh eyes (a subagent if available), test the protections, and report what someone could still copy or abuse from the live-facing app
