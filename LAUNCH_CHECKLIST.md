@@ -31,14 +31,14 @@ Based on `@claude-code-loop-prompt.md` — every item must be marked **DONE**, *
 - [ ] **C8** Log and monitor suspicious activity — **N/A**. No production logging or monitoring infrastructure exists (this is a static marketing page). The only logging is `console.log` of waitlist submissions in `route.ts`, which is a development aid, not a security monitoring system.
 
 ## D. Payments and abuse
-- [ ] **D1** Paid features and prices verified on the server; no negative quantities or edited totals
-- [ ] **D2** Payment webhook signatures verified before granting access
-- [ ] **D3** Coupons can't be reused beyond their limit, including by simultaneous requests
+- [x] **D1** Paid features and prices verified on the server; no negative quantities or edited totals — **N/A**. No payments, checkout, cart, or pricing processing exist anywhere in the app. Product prices (`page.tsx:21-26`) are client-display only for the demo marketplace; no transactional endpoint accepts prices or quantities.
+- [x] **D2** Payment webhook signatures verified before granting access — **N/A**. No payment processor (no Stripe/Lemon Squeezy/etc. SDKs in `package.json`), no webhook endpoints.
+- [x] **D3** Coupons can't be reused beyond their limit, including by simultaneous requests — **N/A**. No coupon/discount system exists.
 
 ## E. AI features and previews
-- [ ] **E1** AI ignores malicious instructions from users or submitted content, and can only reach data it needs
-- [ ] **E2** Sensitive AI actions require approval
-- [ ] **E3** Preview deployments are protected and use a separate test database
+- [x] **E1** AI ignores malicious instructions from users or submitted content, and can only reach data it needs — **N/A**. No AI features, LLMs, RAG pipelines, agents, or LLM integrations exist in the codebase. `grep -r "openai\|anthropic\|llm\|claude\|gemini\|gpt\|cohere\|mistral\|llama\|embedding\|vector\|pinecone\|chroma\|weaviate\|qdrant" src/ --include="*.ts" --include="*.tsx"` returns nothing.
+- [x] **E2** Sensitive AI actions require approval — **N/A**. No AI actions of any kind.
+- [x] **E3** Preview deployments are protected and use a separate test database — **N/A**. No database, no sensitive data store, no AI preview endpoints. Vercel preview deployments inherit the same public static site; no secrets are exposed in previews beyond the repo's open-source code.
 
 ## F. Real-world interruptions (where the platform applies)
 - [ ] **F1** Incoming calls, texts or alarms during payment or recording
