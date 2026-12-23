@@ -7,7 +7,7 @@ Based on `@claude-code-loop-prompt.md` — every item must be marked **DONE**, *
 ## A. Secrets and code exposure
 - [x] **A1** No API keys or AI keys in front-end code; secrets and environment variables handled server-side — **ALREADY OK**. Only `NEXT_PUBLIC_*` vars used in client code (`layout.tsx`, `robots.ts`, `sitemap.ts`, `contact/page.tsx`, `Footer.tsx`); server-only `waitlist/route.ts` validates input but uses no secrets. `hp_token` is a honeypot field name, not a secret.
 - [x] **A2** `.env` and other sensitive files not publicly reachable or committed — **ALREADY OK**. `.gitignore` has `.env*`. `.env.local` exists locally but is untracked. `vercel-recovery-codes-divyanshgarg324@gmail.com.txt` is untracked (listed in `??` git status). No `.env*` files in `git ls-files`.
-- [ ] **A3** Scan git history for leaked secrets; list keys to revoke and replace
+- [x] **A3** Scan git history for leaked secrets; list keys to revoke and replace — **ALREADY OK**. `git log --all -p --full-history` for `.env*`, `.pem`, `*.key`, `vercel-recovery*` returns no history — these files were never committed. `git log --all --oneline -p | grep -i` finds no hardcoded secrets in diffs. The only sensitive file (`vercel-recovery-codes-divyanshgarg324@gmail.com.txt`) is currently untracked (`??` in git status) and not in git history.
 - [ ] **A4** Public source maps off; comments and debug logs stripped from the build; production debug mode off
 - [ ] **A5** Business logic and AI prompts live on the server
 - [ ] **A6** Admin and unreleased features not shipped to the client; internal API docs hidden
