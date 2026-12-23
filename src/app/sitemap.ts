@@ -2,10 +2,11 @@ import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Called by Next.js App Router automatically to generate sitemap.xml.
-  // No existing sitemap file serves this purpose.
   // Reads static route definitions; no external data schema required.
-  // User instruction: Build the NightBite late-night bakery marketplace marketing website in Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, GSAP ScrollTrigger, and Lenis, following strict pilot-honesty constraints.
-  const baseUrl = 'https://nightbite.app'
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ||
+    "http://localhost:3000"
   return [
     {
       url: baseUrl,

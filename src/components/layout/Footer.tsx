@@ -8,6 +8,9 @@ import { footer } from "@/content"
  * All copy lives in @/content.ts; these are placeholder pages per the spec.
  */
 export function Footer() {
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL
+  const showEmail =
+    contactEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)
   return (
     <footer
       className="border-t border-hairline bg-night pt-16 pb-12 px-4 sm:px-6"
@@ -65,14 +68,20 @@ export function Footer() {
               Contact
             </h3>
             <ul className="space-y-2">
-              <li>
-                <a
-                  href={`mailto:${footer.contactEmail}`}
-                  className="text-sm text-ink-soft hover:text-amber underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
-                >
-                  {footer.contactEmail}
-                </a>
-              </li>
+              {showEmail ? (
+                <li>
+                  <a
+                    href={`mailto:${contactEmail}`}
+                    className="text-sm text-ink-soft hover:text-amber underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
+                  >
+                    {contactEmail}
+                  </a>
+                </li>
+              ) : (
+                <li className="text-sm text-ink-soft">
+                  Reach us through the waitlist form on the homepage.
+                </li>
+              )}
             </ul>
           </div>
         </div>

@@ -318,7 +318,7 @@ export const waitlist = {
 export const footer = {
   tagline:
     "A connector marketplace for bakeries and hungry customers at closing time. Pickup first; delivery where it works locally.",
-  contactEmail: "hello@nightbite.example.in",
+  contactEmail: "",
   pilotNote: "Pilot in progress · Ghaziabad, Uttar Pradesh",
   links: {
     privacy: "Privacy",
