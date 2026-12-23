@@ -9,16 +9,16 @@ Based on `@claude-code-loop-prompt.md` — every item must be marked **DONE**, *
 - [x] **A2** `.env` and other sensitive files not publicly reachable or committed — **ALREADY OK**. `.gitignore` has `.env*`. `.env.local` exists locally but is untracked. `vercel-recovery-codes-divyanshgarg324@gmail.com.txt` is untracked (listed in `??` git status). No `.env*` files in `git ls-files`.
 - [x] **A3** Scan git history for leaked secrets; list keys to revoke and replace — **ALREADY OK**. `git log --all -p --full-history` for `.env*`, `.pem`, `*.key`, `vercel-recovery*` returns no history — these files were never committed. `git log --all --oneline -p | grep -i` finds no hardcoded secrets in diffs. The only sensitive file (`vercel-recovery-codes-divyanshgarg324@gmail.com.txt`) is currently untracked (`??` in git status) and not in git history.
 - [x] **A4** Public source maps off; comments and debug logs stripped from the build; production debug mode off — **ALREADY OK**. `next.config.ts` has no `productionBrowserSourceMaps` (defaults to off). `find .next/static -name "*.map"` returns none — client-facing output has no source maps. Only `console.log` in `src/app/api/waitlist/route.ts:23` is server-side logging, not client debug. No `console.debug|info|warn|trace` in `src`. No `NODE_ENV`/`__DEV__`/debug flags in client code.
-- [ ] **A5** Business logic and AI prompts live on the server
-- [ ] **A6** Admin and unreleased features not shipped to the client; internal API docs hidden
+- [x] **A5** Business logic and AI prompts live on the server — **N/A (no AI) + ALREADY OK for form logic**. No AI features in this app, so no AI prompts to worry about. The only server route, `src/app/api/waitlist/route.ts`, does all input validation (email format, role whitelist, honeypot) on the server; client `WaitlistForm.tsx` only handles UX state.
+- [x] **A6** Admin and unreleased features not shipped to the client; internal API docs hidden — **N/A**. No admin panel, no API docs (no Swagger/ReDoc), no unreleased feature flags. The only API route is `/api/waitlist`, which is a public form endpoint. `robots.ts` disallows `/api/` for crawlers.
 
 ## B. Authentication and access
-- [ ] **B1** Proper authentication; passwords hashed; brute-force protection on login and codes
-- [ ] **B2** Every non-public API route requires sign-in
-- [ ] **B3** Admin routes locked down; nobody can sign up as admin
-- [ ] **B3** Changing an ID in a URL or request never exposes or deletes another user's data
-- [ ] **B5** Database access rules secured
-- [ ] **B6** Secure session cookies; CSRF protection; password reset links expire
+- [x] **B1** Proper authentication; passwords hashed; brute-force protection on login and codes — **N/A**. No user accounts, login, or passwords exist in the app (only a public waitlist form + console.log; no auth code found via grep).
+- [x] **B2** Every non-public API route requires sign-in — **N/A**. Only API route is the public `POST /api/waitlist` form endpoint; no non-public routes exist.
+- [x] **B3** Admin routes locked down; nobody can sign up as admin — **N/A**. No admin routes or user sign-up of any kind.
+- [x] **B4** Changing an ID in a URL or request never exposes or deletes another user's data — **N/A**. No user-stored data and no ID-addressed resources; the waitlist route ignores all identifiers in requests (only reads `email/role/businessName/location/website/hp_token`).
+- [x] **B5** Database access rules secured — **N/A**. No database; the only data sink is `console.log` in the server route (`src/app/api/waitlist/route.ts:23`).
+- [x] **B6** Secure session cookies; CSRF protection; password reset links expire — **N/A**. No cookies, sessions, or password-reset flows set anywhere (no `Set-Cookie` or cookie APIs in `src/`).
 
 ## C. Input, API and infrastructure
 - [ ] **C1** Server-side validation on all forms
