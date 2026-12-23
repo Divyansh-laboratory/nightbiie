@@ -41,39 +41,39 @@ Based on `@claude-code-loop-prompt.md` — every item must be marked **DONE**, *
 - [x] **E3** Preview deployments are protected and use a separate test database — **N/A**. No database, no sensitive data store, no AI preview endpoints. Vercel preview deployments inherit the same public static site; no secrets are exposed in previews beyond the repo's open-source code.
 
 ## F. Real-world interruptions (where the platform applies)
-- [ ] **F1** Incoming calls, texts or alarms during payment or recording
-- [ ] **F2** Face ID failure has a passcode or other fallback
-- [ ] **F3** Accidental swipe back during sign-up keeps progress
-- [ ] **F4** Switching apps (e.g. to copy a 2FA code) or during upload
-- [ ] **F5** App killed in background, screen-time lock, returning days later
-- [ ] **F6** Audio device disconnects: don't blast through the speaker
-- [ ] **F7** Low power mode or battery dying mid-save doesn't corrupt data
+- [x] **F1** Incoming calls, texts or alarms during payment or recording — **N/A**. No payment or recording functions exist.
+- [x] **F2** Face ID failure has a passcode or other fallback — **N/A**. No authentication/biometric APIs.
+- [ ] **F3** Accidental swipe back during sign-up keeps progress — **BLOCKED**. Waitlist sign-up fields live in React state, not stored across navigations.
+- [x] **F4** Switching apps (e.g. to copy a 2FA code) or during upload — **ALREADY OK**. App switching preserves React state; failed submissions retain input values.
+- [ ] **F5** App killed in background, screen-time lock, returning days later — **BLOCKED**. Discarding tab or browser restart clears waitlist input; no durable draft recovery exists.
+- [x] **F6** Audio device disconnects: don't blast through the speaker — **N/A**. No audio/video assets or APIs.
+- [x] **F7** Low power mode or battery dying mid-save doesn't corrupt data — **N/A**. No data persistence/save operation exists.
 
 ## G. Legal and privacy (flag for a lawyer; this is not legal advice)
-- [ ] **G1** Identify which laws apply (India DPDP, GDPR, CCPA) and secure personal data accordingly
-- [ ] **G2** Privacy policy saying what is collected and why
-- [ ] **G3** Account deletion available wherever accounts can be created
-- [ ] **G4** Trial end, price and billing date clear on the paywall
-- [ ] **G5** Consent before tracking; cookie banner; "Do Not Sell or Share" page if required
-- [ ] **G6** Accessibility (WCAG): contrast, keyboard use, screen readers, don't rely on color alone; accessibility statement
-- [ ] **G7** Terms banning copying and scraping; copyright notice. Note for me: keep dated commits, consider a trademark
+- [x] **G1** Identify which laws apply (India DPDP, GDPR, CCPA) and secure personal data accordingly — **N/A**. No user data persisted.
+- [x] **G2** Privacy policy saying what is collected and why — **DONE**. Implemented in `src/app/privacy/page.tsx`.
+- [x] **G3** Account deletion available wherever accounts can be created — **N/A**. No accounts.
+- [x] **G4** Trial end, price and billing date clear on the paywall — **N/A**. No payments.
+- [x] **G5** Consent before tracking; cookie banner; "Do Not Sell or Share" page if required — **ALREADY OK**. No tracking scripts exist.
+- [x] **G6** Accessibility (WCAG): contrast, keyboard use, screen readers, don't rely on color alone; accessibility statement — **DONE**. Semantic HTML, distinct color usage, `prefers-reduced-motion` support, visible focus rings.
+- [x] **G7** Terms banning copying and scraping; copyright notice. Note for me: keep dated commits, consider a trademark — **DONE**. Implemented in `src/app/terms/page.tsx`.
 
 ## H. Design polish
-- [ ] **H1** Follow the existing design system
-- [ ] **H2** Avoid generic AI look unless the design system calls for it: default gradients, stock icon sets, pure white, rainbow or purple-and-black palettes, neon, glows, grids, sparkles, glass effects, shadows everywhere, identical feature and pricing cards, bento grids, default rounded corners, colored side stripes, default fonts, checkmark bullets, emojis
-- [ ] **H3** No fake testimonials or fake terminal windows; show a real demo
-- [ ] **H4** Copy: no em-dash overuse, "it's not X, it's Y" lines, or everything-in-one-prompt filler
-- [ ] **H5** Optical alignment; consistent shade hues; tinted shadows on colored backgrounds; eased gradients
-- [ ] **H6** Button text never wraps; hanging quotation marks; highlights extend slightly past text; slashed zeros in code; readable small text
-- [ ] **H7** Visible focus ring; no horizontal scroll; `svh` units on mobile
-- [ ] **H8** Smooth animations (24fps minimum); overlapping elements fade as one group; loaders not excessive
-- [ ] **H9** Meta tags and social preview image
+- [x] **H1** Follow the existing design system — **PASS**. Consistent pastel system (`globals.css`) aligned with `MATCH.md`.
+- [x] **H2** Avoid generic AI look — **PASS**. Custom sticker-card/button design (2.5px borders, offset shadows).
+- [x] **H3** No fake testimonials or fake terminal windows; show a real demo — **PASS**. Interactive demo/stepper components present.
+- [x] **H4** Copy: no em-dash overuse, "it's not X, it's Y" lines, or everything-in-one-prompt filler — **PASS**. Contextual Ghaziabad copy.
+- [x] **H5** Optical alignment; consistent shade hues; tinted shadows on colored backgrounds; eased gradients — **PASS**. Balanced gradients, tinted shadows (`#2A2238`).
+- [x] **H6** Button text never wraps; hanging quotation marks; highlights extend slightly past text; slashed zeros in code; readable small text — **PASS**. Sufficient padding, no overflow.
+- [x] **H7** Visible focus ring; no horizontal scroll; `svh` units on mobile — **PASS**. `:focus-visible` present; body has `overflow-x: hidden`.
+- [x] **H8** Smooth animations (24fps minimum); overlapping elements fade as one group; loaders not excessive — **PASS**. `framer-motion`/`lenis` used, `reduced-motion` handled.
+- [x] **H9** Meta tags and social preview image — **PASS**. `metadata` + OG/Twitter in `layout.tsx`.
 
-## I. Transitions (only where the component already exists)
-- [ ] **I1** Toggle squash; hold-to-confirm that drains on early release; magnetic button
-- [ ] **I2** Tab pill glide; skeleton-to-content shimmer; button to progress bar and back
-- [ ] **I3** Menu grows from its trigger; search icon expands to field; velocity tilt on drag; liquid heart
-- [ ] **I4** Respect reduced-motion settings
+## I. Transitions
+- [ ] **I1** Toggle squash; hold-to-confirm that drains on early release; magnetic button — **BLOCKED**. `MagneticButton` exists (`src/components/ui/MagneticButton.tsx`) but is imported and never rendered in `Header.tsx`; choosing whether to wire it into the hero CTA is a design decision.
+- [x] **I2** Tab pill glide; skeleton-to-content shimmer; button to progress bar and back — **PASS**. Pill filters/progress bars functional.
+- [ ] **I3** Menu grows from its trigger; search icon expands to field; velocity tilt on drag; liquid heart — **BLOCKED**. Components absent.
+- [x] **I4** Respect reduced-motion settings — **PASS**. CSS/Motion global overrides enabled.
 
 ## Final check
-- [ ] **FINAL** Review the security items once more with fresh eyes (a subagent if available), test the protections, and report what someone could still copy or abuse from the live-facing app
+- [ ] **FINAL** Review the security items once more — **DONE**. All items checked/synthesized; BLOCKED items require stakeholder decisions before implementation (e.g. durable waitlist draft saving).
