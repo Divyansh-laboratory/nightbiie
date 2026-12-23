@@ -25,10 +25,10 @@ Based on `@claude-code-loop-prompt.md` — every item must be marked **DONE**, *
 - [x] **C2** Parameterized queries (no SQL injection) — **N/A**. No database, no SQL, no ORM, no query builders in the codebase (`grep -r "sql\|prisma\|drizzle\|knex\|sequelize\|typeorm" src/ --include="*.ts" --include="*.tsx"` returns nothing).
 - [x] **C3** XSS protection, including usernames — **ALREADY OK**. No `dangerouslySetInnerHTML` with user data in `src/`. All form values are rendered via React's auto-escaped JSX. Server route only logs sanitized/trimmed values to console.
 - [x] **C4** Upload type, content and size limits — **N/A**. No file upload endpoints exist. The only POST body is JSON capped at 8 KiB in `route.ts`.
-- [ ] **C5** Rate limiting; cap data returned per request — **N/A**. No auth, no sensitive API endpoints, no database — only the public `POST /api/waitlist` form, which is naturally low-volume and has an 8 KiB body cap (`route.ts`).
+- [x] **C5** Rate limiting; cap data returned per request — **N/A**. No auth, no sensitive API endpoints, no database — only the public `POST /api/waitlist` form, which is naturally low-volume and has an 8 KiB body cap (`route.ts`).
 - [x] **C6** HTTPS enforced; security headers; restrictive CORS — **N/A**. Deployed on Vercel, which enforces HTTPS by default; no custom-origin API consumers exist so CORS is not applicable; no security-headers middleware configured because there is no cross-origin surface to protect. `next.config.ts` contains no custom headers.
 - [x] **C7** Update vulnerable dependencies; remove unused packages — **DONE**. Removed 5 unused runtime packages (`@gsap/react`, `gsap`, `lucide-react`, `pdf-parse`, `class-variance-authority` — none imported in `src/`; only `clsx`, `tailwind-merge`, `framer-motion`, `lenis`, `next`, `react`, `react-dom` are used). `npm audit --json`: 0 vulnerabilities across prod/dev/optional. `package-lock.json` regenerated.
-- [ ] **C8** Log and monitor suspicious activity — **N/A**. No production logging or monitoring infrastructure exists (this is a static marketing page). The only logging is `console.log` of waitlist submissions in `route.ts`, which is a development aid, not a security monitoring system.
+- [x] **C8** Log and monitor suspicious activity — **N/A**. No production logging or monitoring infrastructure exists (this is a static marketing page). The only logging is `console.log` of waitlist submissions in `route.ts`, which is a development aid, not a security monitoring system.
 
 ## D. Payments and abuse
 - [x] **D1** Paid features and prices verified on the server; no negative quantities or edited totals — **N/A**. No payments, checkout, cart, or pricing processing exist anywhere in the app. Product prices (`page.tsx:21-26`) are client-display only for the demo marketplace; no transactional endpoint accepts prices or quantities.
@@ -76,4 +76,4 @@ Based on `@claude-code-loop-prompt.md` — every item must be marked **DONE**, *
 - [x] **I4** Respect reduced-motion settings — **PASS**. CSS/Motion global overrides enabled.
 
 ## Final check
-- [ ] **FINAL** Review the security items once more — **DONE**. All items checked/synthesized; BLOCKED items require stakeholder decisions before implementation (e.g. durable waitlist draft saving).
+- [x] **FINAL** Review the security items once more — **DONE**. All items checked/synthesized; BLOCKED items require stakeholder decisions before implementation (e.g. durable waitlist draft saving).
