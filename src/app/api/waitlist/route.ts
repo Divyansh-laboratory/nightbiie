@@ -1,4 +1,6 @@
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
+import { flushPostHogLogs, postHogLog } from '@/lib/posthog-logger';
+import { getPostHogClient } from '@/lib/posthog-server';
 
 /**
  * Public waitlist endpoint.
@@ -108,12 +110,42 @@ export async function POST(request: Request) {
       timestamp: new Date().toISOString(),
     });
 
+    // Attribute to the browser's anonymous PostHog id when the client sends it; otherwise
+    // emit a personless event. No email or other PII goes on the event.
+    const posthog = getPostHogClient();
+    if (posthog) {
+      const browserId = request.headers.get('x-posthog-distinct-id')?.trim().slice(0, 200);
+      posthog.capture({
+        distinctId: browserId || crypto.randomUUID(),
+        event: 'waitlist_joined',
+        properties: {
+          role,
+          has_email: Boolean(email),
+          has_name: Boolean(name),
+          source: 'api',
+          ...(browserId ? {} : { $process_person_profile: false }),
+        },
+      });
+      await posthog.flush().catch(() => {});
+    }
+
+    // PostHog Logs: role only — no email, name, or other submitted data.
+    postHogLog.info('Waitlist submission accepted', { role, route: '/api/waitlist' });
+    after(flushPostHogLogs);
+
     return NextResponse.json({
       success: true,
       message: 'Successfully joined the NightBite pilot waitlist.',
     });
   } catch (error) {
     console.error('Waitlist submission error:', error);
+    postHogLog.error('Waitlist submission failed', {
+      route: '/api/waitlist',
+      error_type: error instanceof Error ? error.name : 'unknown',
+    });
+    after(flushPostHogLogs);
+    // This handler swallows the error, so Next.js never reports it; capture it here.
+    await getPostHogClient()?.captureExceptionImmediate(error).catch(() => {});
     return NextResponse.json(
       { success: false, error: 'Internal server error.' },
       { status: 500 },
