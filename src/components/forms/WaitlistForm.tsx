@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import posthog from 'posthog-js'
 import { Button } from '@/components/ui/Button'
 
 export function WaitlistForm() {
@@ -19,6 +20,12 @@ export function WaitlistForm() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
 
+  const selectRole = (nextRole: 'customer' | 'bakery') => {
+    if (nextRole === role) return
+    setRole(nextRole)
+    posthog.capture('waitlist_role_selected', { role: nextRole })
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!email) return
@@ -29,7 +36,11 @@ export function WaitlistForm() {
     try {
       const res = await fetch('/api/waitlist', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          // Lets the server attribute waitlist_joined to this browser's PostHog id.
+          ...(posthog.__loaded ? { 'X-POSTHOG-DISTINCT-ID': posthog.get_distinct_id() } : {}),
+        },
         body: JSON.stringify({
           role,
           email,
@@ -49,6 +60,10 @@ export function WaitlistForm() {
 
       setStatus('success')
     } catch (err) {
+      posthog.capture('waitlist_submission_failed', {
+        role,
+        reason: err instanceof Error ? err.message : 'request_failed',
+      })
       setStatus('error')
       setErrorMessage(
         err instanceof Error ? err.message : 'Failed to submit. Please try again.'
@@ -64,7 +79,7 @@ export function WaitlistForm() {
       <div className="flex rounded-lg bg-night border border-hairline p-1 mb-8">
         <button
           type="button"
-          onClick={() => setRole('customer')}
+          onClick={() => selectRole('customer')}
           className={`flex-1 py-2.5 text-sm font-medium rounded-md transition-colors ${
             role === 'customer'
               ? 'bg-mint text-night font-semibold shadow-sm'
@@ -75,7 +90,7 @@ export function WaitlistForm() {
         </button>
         <button
           type="button"
-          onClick={() => setRole('bakery')}
+          onClick={() => selectRole('bakery')}
           className={`flex-1 py-2.5 text-sm font-medium rounded-md transition-colors ${
             role === 'bakery'
               ? 'bg-mint text-night font-semibold shadow-sm'
