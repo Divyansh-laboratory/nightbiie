@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+  <style>
+    body { background: #000; margin: 0; padding: 0; overflow: hidden; }
+    #terminal { width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="terminal"></div>
+  <script>
+    const term = new Terminal({ fontSize: 16, fontFamily: 'Consolas, monospace', theme: { background: '#000000' } });
+    term.open(document.getElementById('terminal'));
+    // Inject content
+    const content = `USE Hospital;\r\nSHOW TABLES;\r\nDESC PatientDetails;\\r\\n--------------\r\nSHOW TABLES\r\n--------------\r\n\r\n+--------------------+\r\n| Tables_in_hospital |\r\n+--------------------+\r\n| patientdetails     |\r\n+--------------------+\r\n--------------\r\nDESC PatientDetails\r\n--------------\r\n\r\n+-----------+--------------+------+-----+---------+-------+\r\n| Field     | Type         | Null | Key | Default | Extra |\r\n+-----------+--------------+------+-----+---------+-------+\r\n| PatientID | int          | NO   | PRI | NULL    |       |\r\n| Name      | varchar(100) | YES  |     | NULL    |       |\r\n| Age       | int          | YES  |     | NULL    |       |\r\n| Diagnosis | varchar(50)  | YES  |     | NULL    |       |\r\n| PhoneNo   | varchar(15)  | YES  |     | NULL    |       |\r\n+-----------+--------------+------+-----+---------+-------+\\r\\nmysql> `;
+    term.write(content);
+  </script>
+</body>
+</html>

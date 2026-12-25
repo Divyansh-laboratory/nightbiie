@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+  <style>
+    body { background: #000; margin: 0; padding: 0; overflow: hidden; }
+    #terminal { width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="terminal"></div>
+  <script>
+    const term = new Terminal({ fontSize: 16, fontFamily: 'Consolas, monospace', theme: { background: '#000000' } });
+    term.open(document.getElementById('terminal'));
+    // Inject content
+    const content = `USE Company;\r\nSELECT * FROM Employee;\\r\\n--------------\r\nSELECT * FROM Employee\r\n--------------\r\n\r\n+-------+--------+------------+------+----------+\r\n| EmpID | Name   | Department | Age  | Salary   |\r\n+-------+--------+------------+------+----------+\r\n|   501 | Priya  | HR         |   26 | 45000.00 |\r\n|   502 | Vikram | IT         |   31 | 78000.00 |\r\n|   503 | Neha   | Finance    |   29 | 62000.00 |\r\n|   504 | Arjun  | IT         |   24 | 69000.00 |\r\n|   505 | Ritu   | Marketing  |   27 | 54000.00 |\r\n+-------+--------+------------+------+----------+\\r\\nmysql> `;
+    term.write(content);
+  </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+  <style>
+    body { background: #000; margin: 0; padding: 0; overflow: hidden; }
+    #terminal { width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="terminal"></div>
+  <script>
+    const term = new Terminal({ fontSize: 16, fontFamily: 'Consolas, monospace', theme: { background: '#000000' } });
+    term.open(document.getElementById('terminal'));
+    // Inject content
+    const content = `USE Hospital;\r\nCREATE TABLE Patient (\r\n  PatientID INT PRIMARY KEY,\r\n  Name VARCHAR(50),\r\n  Age INT,\r\n  Gender VARCHAR(10),\r\n  Disease VARCHAR(50)\r\n);\r\nINSERT INTO Patient VALUES\r\n (1, \'Aman\', 19, \'Male\', \'Flu\'),\r\n (2, \'Bhumi\', 24, \'Female\', \'Migraine\'),\r\n (3, \'Rahul\', 35, \'Male\', \'Diabetes\'),\r\n (4, \'Simran\', 42, \'Female\', \'Thyroid\'),\r\n (5, \'Arif\', 28, \'Male\', \'Fever\');\\r\\n--------------\r\nCREATE TABLE Patient (\r\n  PatientID INT PRIMARY KEY,\r\n  Name VARCHAR(50),\r\n  Age INT,\r\n  Gender VARCHAR(10),\r\n  Disease VARCHAR(50)\r\n)\r\n--------------\r\n\r\n--------------\r\nINSERT INTO Patient VALUES\r\n (1, \'Aman\', 19, \'Male\', \'Flu\'),\r\n (2, \'Bhumi\', 24, \'Female\', \'Migraine\'),\r\n (3, \'Rahul\', 35, \'Male\', \'Diabetes\'),\r\n (4, \'Simran\', 42, \'Female\', \'Thyroid\'),\r\n (5, \'Arif\', 28, \'Male\', \'Fever\')\r\n--------------\\r\\nmysql> `;
+    term.write(content);
+  </script>
+</body>
+</html>

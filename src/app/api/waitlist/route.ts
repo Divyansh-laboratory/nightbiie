@@ -10,6 +10,10 @@ import { NextResponse } from 'next/server';
  * - `bakery` requires a business name and a contact (WhatsApp) number.
  * - Every field is trimmed and length-capped before use.
  *
+ * Pilot submissions currently go to server logs only.
+ */
+
+const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
  * NOTE: submissions are validated and logged only — nothing is persisted yet.
  */
 
@@ -37,6 +41,53 @@ function badRequest(error: string) {
 
 export async function POST(request: Request) {
   try {
+    const origin = request.headers.get('origin');
+    if (origin && origin !== new URL(request.url).origin) {
+      return NextResponse.json({ success: false, error: 'Invalid origin.' }, { status: 403 });
+    }
+    if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
+      return NextResponse.json({ success: false, error: 'JSON required.' }, { status: 415 });
+    }
+    const raw = await request.text();
+
+    if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        { success: false, error: 'Request is too large.' },
+        { status: 413 },
+      );
+    }
+
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      return badRequest('Invalid request.');
+    }
+
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return badRequest('Invalid request.');
+    }
+
+    const body = parsed as Record<string, unknown>;
+
+    // Honeypot: a hidden field only a bot would fill. Accept every key name the
+    // client forms have used so the trap never silently stops working.
+    const trap = body.hp_token ?? body.website ?? body.honeypot;
+    if (typeof trap === 'string' && trap.trim() !== '') {
+      return NextResponse.json(
+        { success: true, message: 'Thank you for joining.' },
+        { status: 200 },
+      );
+    }
+
+    const role = clean(body.role, 20).toLowerCase();
+    if (!ROLES.includes(role as Role)) {
+      return badRequest('Please select a valid role.');
+    }
+
+    const email = clean(body.email, LIMITS.email);
+    if (typeof body.name === 'string' && body.name.trim().length > LIMITS.name) {
+      return badRequest('Please shorten your name.');
     const raw = await request.text();
 
     if (raw.length > MAX_BODY_BYTES) {
@@ -52,6 +103,8 @@ export async function POST(request: Request) {
     } catch {
       return badRequest('Invalid request.');
     }
+    const businessName = clean(body.businessName, LIMITS.businessName);
+    const location = clean(body.location, LIMITS.location);
 
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
       return badRequest('Invalid request.');
@@ -110,7 +163,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: 'Successfully joined the NightBite pilot waitlist.',
+      message: 'Thank you — you are on the pilot waitlist.',
     });
   } catch (error) {
     console.error('Waitlist submission error:', error);

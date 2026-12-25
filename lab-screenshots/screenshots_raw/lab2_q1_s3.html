@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+  <style>
+    body { background: #000; margin: 0; padding: 0; overflow: hidden; }
+    #terminal { width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="terminal"></div>
+  <script>
+    const term = new Terminal({ fontSize: 16, fontFamily: 'Consolas, monospace', theme: { background: '#000000' } });
+    term.open(document.getElementById('terminal'));
+    // Inject content
+    const content = `USE Hospital;\r\nCREATE TABLE Doctor (\r\n  DoctorID INT PRIMARY KEY,\r\n  Name VARCHAR(50),\r\n  Specialization VARCHAR(50),\r\n  Salary DECIMAL(10,2)\r\n);\r\nINSERT INTO Doctor VALUES\r\n (101, \'Dr. Sharma\', \'Cardiology\', 95000.00),\r\n (102, \'Dr. Iyer\', \'Neurology\', 88000.00),\r\n (103, \'Dr. Khan\', \'Pediatrics\', 72000.00),\r\n (104, \'Dr. Bose\', \'Orthopedics\', 81000.00),\r\n (105, \'Dr. Mehta\', \'Dermatology\', 68000.00);\\r\\n--------------\r\nCREATE TABLE Doctor (\r\n  DoctorID INT PRIMARY KEY,\r\n  Name VARCHAR(50),\r\n  Specialization VARCHAR(50),\r\n  Salary DECIMAL(10,2)\r\n)\r\n--------------\r\n\r\n--------------\r\nINSERT INTO Doctor VALUES\r\n (101, \'Dr. Sharma\', \'Cardiology\', 95000.00),\r\n (102, \'Dr. Iyer\', \'Neurology\', 88000.00),\r\n (103, \'Dr. Khan\', \'Pediatrics\', 72000.00),\r\n (104, \'Dr. Bose\', \'Orthopedics\', 81000.00),\r\n (105, \'Dr. Mehta\', \'Dermatology\', 68000.00)\r\n--------------\\r\\nmysql> `;
+    term.write(content);
+  </script>
+</body>
+</html>

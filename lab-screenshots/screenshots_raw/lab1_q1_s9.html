@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+  <style>
+    body { background: #000; margin: 0; padding: 0; overflow: hidden; }
+    #terminal { width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="terminal"></div>
+  <script>
+    const term = new Terminal({ fontSize: 16, fontFamily: 'Consolas, monospace', theme: { background: '#000000' } });
+    term.open(document.getElementById('terminal'));
+    // Inject content
+    const content = `USE college;\r\nSELECT * FROM Student;\\r\\n--------------\r\nSELECT * FROM Student\r\n--------------\r\n\r\n+--------+-------+------+--------+-------+\r\n| RollNo | Name  | Age  | Course | Marks |\r\n+--------+-------+------+--------+-------+\r\n|    101 | Aarav |   19 | BCA    |    85 |\r\n|    102 | Diya  |   20 | BSc CS |    92 |\r\n|    103 | Rohan |   18 | BCA    |    90 |\r\n|    104 | Sneha |   22 | MCA    |    81 |\r\n+--------+-------+------+--------+-------+\\r\\nmysql> `;
+    term.write(content);
+  </script>
+</body>
+</html>

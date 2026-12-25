@@ -1,0 +1,260 @@
+[
+  {
+    "id": "lab1_q1_s1",
+    "title": "Q1.1 — Create database college",
+    "sql": "CREATE DATABASE college;",
+    "output": "--------------\r\nCREATE DATABASE college\r\n--------------"
+  },
+  {
+    "id": "lab1_q1_s2",
+    "title": "Q1.2 — Create table Student",
+    "sql": "USE college;\nCREATE TABLE Student (\n  RollNo INT PRIMARY KEY,\n  Name VARCHAR(50),\n  Age INT,\n  Course VARCHAR(50),\n  Marks INT\n);",
+    "output": "--------------\r\nCREATE TABLE Student (\r\n  RollNo INT PRIMARY KEY,\r\n  Name VARCHAR(50),\r\n  Age INT,\r\n  Course VARCHAR(50),\r\n  Marks INT\r\n)\r\n--------------"
+  },
+  {
+    "id": "lab1_q1_s3",
+    "title": "Q1.3 — Display structure (DESC)",
+    "sql": "USE college;\nDESC Student;",
+    "output": "--------------\r\nDESC Student\r\n--------------\r\n\r\n+--------+-------------+------+-----+---------+-------+\r\n| Field  | Type        | Null | Key | Default | Extra |\r\n+--------+-------------+------+-----+---------+-------+\r\n| RollNo | int         | NO   | PRI | NULL    |       |\r\n| Name   | varchar(50) | YES  |     | NULL    |       |\r\n| Age    | int         | YES  |     | NULL    |       |\r\n| Course | varchar(50) | YES  |     | NULL    |       |\r\n| Marks  | int         | YES  |     | NULL    |       |\r\n+--------+-------------+------+-----+---------+-------+"
+  },
+  {
+    "id": "lab1_q1_s4",
+    "title": "Q1.4 — Insert five student records",
+    "sql": "USE college;\nINSERT INTO Student VALUES\n (101, 'Aarav', 19, 'BCA', 85),\n (102, 'Diya', 20, 'BSc CS', 92),\n (103, 'Rohan', 18, 'BCA', 78),\n (104, 'Sneha', 21, 'MCA', 88),\n (105, 'Karan', 19, 'BCA', 95);",
+    "output": "--------------\r\nINSERT INTO Student VALUES\r\n (101, 'Aarav', 19, 'BCA', 85),\r\n (102, 'Diya', 20, 'BSc CS', 92),\r\n (103, 'Rohan', 18, 'BCA', 78),\r\n (104, 'Sneha', 21, 'MCA', 88),\r\n (105, 'Karan', 19, 'BCA', 95)\r\n--------------"
+  },
+  {
+    "id": "lab1_q1_s5",
+    "title": "Q1.5 — Display all records (SELECT)",
+    "sql": "USE college;\nSELECT * FROM Student;",
+    "output": "--------------\r\nSELECT * FROM Student\r\n--------------\r\n\r\n+--------+-------+------+--------+-------+\r\n| RollNo | Name  | Age  | Course | Marks |\r\n+--------+-------+------+--------+-------+\r\n|    101 | Aarav |   19 | BCA    |    85 |\r\n|    102 | Diya  |   20 | BSc CS |    92 |\r\n|    103 | Rohan |   18 | BCA    |    78 |\r\n|    104 | Sneha |   21 | MCA    |    88 |\r\n|    105 | Karan |   19 | BCA    |    95 |\r\n+--------+-------+------+--------+-------+"
+  },
+  {
+    "id": "lab1_q1_s6",
+    "title": "Q1.6 — Update marks using roll number",
+    "sql": "USE college;\nUPDATE Student SET Marks = 90 WHERE RollNo = 103;",
+    "output": "--------------\r\nUPDATE Student SET Marks = 90 WHERE RollNo = 103\r\n--------------"
+  },
+  {
+    "id": "lab1_q1_s7",
+    "title": "Q1.7 — Update age AND marks in one statement",
+    "sql": "USE college;\nUPDATE Student SET Age = 22, Marks = 81 WHERE RollNo = 104;",
+    "output": "--------------\r\nUPDATE Student SET Age = 22, Marks = 81 WHERE RollNo = 104\r\n--------------"
+  },
+  {
+    "id": "lab1_q1_s8",
+    "title": "Q1.8 — Delete a record using roll number",
+    "sql": "USE college;\nDELETE FROM Student WHERE RollNo = 105;",
+    "output": "--------------\r\nDELETE FROM Student WHERE RollNo = 105\r\n--------------"
+  },
+  {
+    "id": "lab1_q1_s9",
+    "title": "Q1.9 — Display final contents",
+    "sql": "USE college;\nSELECT * FROM Student;",
+    "output": "--------------\r\nSELECT * FROM Student\r\n--------------\r\n\r\n+--------+-------+------+--------+-------+\r\n| RollNo | Name  | Age  | Course | Marks |\r\n+--------+-------+------+--------+-------+\r\n|    101 | Aarav |   19 | BCA    |    85 |\r\n|    102 | Diya  |   20 | BSc CS |    92 |\r\n|    103 | Rohan |   18 | BCA    |    90 |\r\n|    104 | Sneha |   22 | MCA    |    81 |\r\n+--------+-------+------+--------+-------+"
+  },
+  {
+    "id": "lab1_q2_s1",
+    "title": "Q2.1 — Create database Company",
+    "sql": "CREATE DATABASE Company;",
+    "output": "--------------\r\nCREATE DATABASE Company\r\n--------------"
+  },
+  {
+    "id": "lab1_q2_s2",
+    "title": "Q2.2 — Create table Employee",
+    "sql": "USE Company;\nCREATE TABLE Employee (\n  EmpID INT PRIMARY KEY,\n  Name VARCHAR(50),\n  Department VARCHAR(50),\n  Age INT,\n  Salary DECIMAL(10,2)\n);",
+    "output": "--------------\r\nCREATE TABLE Employee (\r\n  EmpID INT PRIMARY KEY,\r\n  Name VARCHAR(50),\r\n  Department VARCHAR(50),\r\n  Age INT,\r\n  Salary DECIMAL(10,2)\r\n)\r\n--------------"
+  },
+  {
+    "id": "lab1_q2_s3",
+    "title": "Q2.3 — Display structure (DESC)",
+    "sql": "USE Company;\nDESC Employee;",
+    "output": "--------------\r\nDESC Employee\r\n--------------\r\n\r\n+------------+---------------+------+-----+---------+-------+\r\n| Field      | Type          | Null | Key | Default | Extra |\r\n+------------+---------------+------+-----+---------+-------+\r\n| EmpID      | int           | NO   | PRI | NULL    |       |\r\n| Name       | varchar(50)   | YES  |     | NULL    |       |\r\n| Department | varchar(50)   | YES  |     | NULL    |       |\r\n| Age        | int           | YES  |     | NULL    |       |\r\n| Salary     | decimal(10,2) | YES  |     | NULL    |       |\r\n+------------+---------------+------+-----+---------+-------+"
+  },
+  {
+    "id": "lab1_q2_s4",
+    "title": "Q2.4 — Insert five employee records",
+    "sql": "USE Company;\nINSERT INTO Employee VALUES\n (501, 'Priya', 'HR', 26, 45000.00),\n (502, 'Vikram', 'IT', 31, 78000.00),\n (503, 'Neha', 'Finance', 29, 62000.00),\n (504, 'Arjun', 'IT', 24, 69000.00),\n (505, 'Ritu', 'Marketing', 27, 54000.00);",
+    "output": "--------------\r\nINSERT INTO Employee VALUES\r\n (501, 'Priya', 'HR', 26, 45000.00),\r\n (502, 'Vikram', 'IT', 31, 78000.00),\r\n (503, 'Neha', 'Finance', 29, 62000.00),\r\n (504, 'Arjun', 'IT', 24, 69000.00),\r\n (505, 'Ritu', 'Marketing', 27, 54000.00)\r\n--------------"
+  },
+  {
+    "id": "lab1_q2_s5",
+    "title": "Q2.5 — Display all records (SELECT)",
+    "sql": "USE Company;\nSELECT * FROM Employee;",
+    "output": "--------------\r\nSELECT * FROM Employee\r\n--------------\r\n\r\n+-------+--------+------------+------+----------+\r\n| EmpID | Name   | Department | Age  | Salary   |\r\n+-------+--------+------------+------+----------+\r\n|   501 | Priya  | HR         |   26 | 45000.00 |\r\n|   502 | Vikram | IT         |   31 | 78000.00 |\r\n|   503 | Neha   | Finance    |   29 | 62000.00 |\r\n|   504 | Arjun  | IT         |   24 | 69000.00 |\r\n|   505 | Ritu   | Marketing  |   27 | 54000.00 |\r\n+-------+--------+------------+------+----------+"
+  },
+  {
+    "id": "lab1_q2_s6",
+    "title": "Q2.6 — Update salary using EmpID",
+    "sql": "USE Company;\nUPDATE Employee SET Salary = 85000.00 WHERE EmpID = 502;",
+    "output": "--------------\r\nUPDATE Employee SET Salary = 85000.00 WHERE EmpID = 502\r\n--------------"
+  },
+  {
+    "id": "lab1_q2_s7",
+    "title": "Q2.7 — Update department AND salary in one statement",
+    "sql": "USE Company;\nUPDATE Employee SET Department = 'IT', Salary = 61000.00 WHERE EmpID = 503;",
+    "output": "--------------\r\nUPDATE Employee SET Department = 'IT', Salary = 61000.00 WHERE EmpID = 503\r\n--------------"
+  },
+  {
+    "id": "lab1_q2_s8",
+    "title": "Q2.8 — Delete a record using EmpID",
+    "sql": "USE Company;\nDELETE FROM Employee WHERE EmpID = 505;",
+    "output": "--------------\r\nDELETE FROM Employee WHERE EmpID = 505\r\n--------------"
+  },
+  {
+    "id": "lab1_q2_s9",
+    "title": "Q2.9 — Display final contents",
+    "sql": "USE Company;\nSELECT * FROM Employee;",
+    "output": "--------------\r\nSELECT * FROM Employee\r\n--------------\r\n\r\n+-------+--------+------------+------+----------+\r\n| EmpID | Name   | Department | Age  | Salary   |\r\n+-------+--------+------------+------+----------+\r\n|   501 | Priya  | HR         |   26 | 45000.00 |\r\n|   502 | Vikram | IT         |   31 | 85000.00 |\r\n|   503 | Neha   | IT         |   29 | 61000.00 |\r\n|   504 | Arjun  | IT         |   24 | 69000.00 |\r\n+-------+--------+------------+------+----------+"
+  },
+  {
+    "id": "lab2_q1_s1",
+    "title": "Q1.1 — Create database Hospital",
+    "sql": "CREATE DATABASE Hospital;",
+    "output": "--------------\r\nCREATE DATABASE Hospital\r\n--------------"
+  },
+  {
+    "id": "lab2_q1_s2",
+    "title": "Q1.2 — Create table Patient (+ 5 records)",
+    "sql": "USE Hospital;\nCREATE TABLE Patient (\n  PatientID INT PRIMARY KEY,\n  Name VARCHAR(50),\n  Age INT,\n  Gender VARCHAR(10),\n  Disease VARCHAR(50)\n);\nINSERT INTO Patient VALUES\n (1, 'Aman', 19, 'Male', 'Flu'),\n (2, 'Bhumi', 24, 'Female', 'Migraine'),\n (3, 'Rahul', 35, 'Male', 'Diabetes'),\n (4, 'Simran', 42, 'Female', 'Thyroid'),\n (5, 'Arif', 28, 'Male', 'Fever');",
+    "output": "--------------\r\nCREATE TABLE Patient (\r\n  PatientID INT PRIMARY KEY,\r\n  Name VARCHAR(50),\r\n  Age INT,\r\n  Gender VARCHAR(10),\r\n  Disease VARCHAR(50)\r\n)\r\n--------------\r\n\r\n--------------\r\nINSERT INTO Patient VALUES\r\n (1, 'Aman', 19, 'Male', 'Flu'),\r\n (2, 'Bhumi', 24, 'Female', 'Migraine'),\r\n (3, 'Rahul', 35, 'Male', 'Diabetes'),\r\n (4, 'Simran', 42, 'Female', 'Thyroid'),\r\n (5, 'Arif', 28, 'Male', 'Fever')\r\n--------------"
+  },
+  {
+    "id": "lab2_q1_s3",
+    "title": "Q1.3 — Create table Doctor (+ 5 records)",
+    "sql": "USE Hospital;\nCREATE TABLE Doctor (\n  DoctorID INT PRIMARY KEY,\n  Name VARCHAR(50),\n  Specialization VARCHAR(50),\n  Salary DECIMAL(10,2)\n);\nINSERT INTO Doctor VALUES\n (101, 'Dr. Sharma', 'Cardiology', 95000.00),\n (102, 'Dr. Iyer', 'Neurology', 88000.00),\n (103, 'Dr. Khan', 'Pediatrics', 72000.00),\n (104, 'Dr. Bose', 'Orthopedics', 81000.00),\n (105, 'Dr. Mehta', 'Dermatology', 68000.00);",
+    "output": "--------------\r\nCREATE TABLE Doctor (\r\n  DoctorID INT PRIMARY KEY,\r\n  Name VARCHAR(50),\r\n  Specialization VARCHAR(50),\r\n  Salary DECIMAL(10,2)\r\n)\r\n--------------\r\n\r\n--------------\r\nINSERT INTO Doctor VALUES\r\n (101, 'Dr. Sharma', 'Cardiology', 95000.00),\r\n (102, 'Dr. Iyer', 'Neurology', 88000.00),\r\n (103, 'Dr. Khan', 'Pediatrics', 72000.00),\r\n (104, 'Dr. Bose', 'Orthopedics', 81000.00),\r\n (105, 'Dr. Mehta', 'Dermatology', 68000.00)\r\n--------------"
+  },
+  {
+    "id": "lab2_q1_s4",
+    "title": "Q1.4 — Display structure of both tables",
+    "sql": "USE Hospital;\nDESC Patient;\nDESC Doctor;",
+    "output": "--------------\r\nDESC Patient\r\n--------------\r\n\r\n+-----------+-------------+------+-----+---------+-------+\r\n| Field     | Type        | Null | Key | Default | Extra |\r\n+-----------+-------------+------+-----+---------+-------+\r\n| PatientID | int         | NO   | PRI | NULL    |       |\r\n| Name      | varchar(50) | YES  |     | NULL    |       |\r\n| Age       | int         | YES  |     | NULL    |       |\r\n| Gender    | varchar(10) | YES  |     | NULL    |       |\r\n| Disease   | varchar(50) | YES  |     | NULL    |       |\r\n+-----------+-------------+------+-----+---------+-------+\r\n--------------\r\nDESC Doctor\r\n--------------\r\n\r\n+----------------+---------------+------+-----+---------+-------+\r\n| Field          | Type          | Null | Key | Default | Extra |\r\n+----------------+---------------+------+-----+---------+-------+\r\n| DoctorID       | int           | NO   | PRI | NULL    |       |\r\n| Name           | varchar(50)   | YES  |     | NULL    |       |\r\n| Specialization | varchar(50)   | YES  |     | NULL    |       |\r\n| Salary         | decimal(10,2) | YES  |     | NULL    |       |\r\n+----------------+---------------+------+-----+---------+-------+"
+  },
+  {
+    "id": "lab2_q1_s5",
+    "title": "Q1.5 — Add PhoneNo column to Patient",
+    "sql": "USE Hospital;\nALTER TABLE Patient ADD PhoneNo VARCHAR(15);",
+    "output": "--------------\r\nALTER TABLE Patient ADD PhoneNo VARCHAR(15)\r\n--------------"
+  },
+  {
+    "id": "lab2_q1_s6",
+    "title": "Q1.6 — Modify Name to VARCHAR(100)",
+    "sql": "USE Hospital;\nALTER TABLE Patient MODIFY Name VARCHAR(100);",
+    "output": "--------------\r\nALTER TABLE Patient MODIFY Name VARCHAR(100)\r\n--------------"
+  },
+  {
+    "id": "lab2_q1_s7",
+    "title": "Q1.7 — Rename Disease to Diagnosis",
+    "sql": "USE Hospital;\nALTER TABLE Patient CHANGE Disease Diagnosis VARCHAR(50);",
+    "output": "--------------\r\nALTER TABLE Patient CHANGE Disease Diagnosis VARCHAR(50)\r\n--------------"
+  },
+  {
+    "id": "lab2_q1_s8",
+    "title": "Q1.8 — Remove Gender column",
+    "sql": "USE Hospital;\nALTER TABLE Patient DROP COLUMN Gender;",
+    "output": "--------------\r\nALTER TABLE Patient DROP COLUMN Gender\r\n--------------"
+  },
+  {
+    "id": "lab2_q1_s9",
+    "title": "Q1.9 — Rename Patient to PatientDetails",
+    "sql": "USE Hospital;\nRENAME TABLE Patient TO PatientDetails;",
+    "output": "--------------\r\nRENAME TABLE Patient TO PatientDetails\r\n--------------"
+  },
+  {
+    "id": "lab2_q1_s10",
+    "title": "Q1.10 — Drop the Doctor table",
+    "sql": "USE Hospital;\nDROP TABLE Doctor;",
+    "output": "--------------\r\nDROP TABLE Doctor\r\n--------------"
+  },
+  {
+    "id": "lab2_q1_s11",
+    "title": "Q1.11 — Show remaining tables + structure",
+    "sql": "USE Hospital;\nSHOW TABLES;\nDESC PatientDetails;",
+    "output": "--------------\r\nSHOW TABLES\r\n--------------\r\n\r\n+--------------------+\r\n| Tables_in_hospital |\r\n+--------------------+\r\n| patientdetails     |\r\n+--------------------+\r\n--------------\r\nDESC PatientDetails\r\n--------------\r\n\r\n+-----------+--------------+------+-----+---------+-------+\r\n| Field     | Type         | Null | Key | Default | Extra |\r\n+-----------+--------------+------+-----+---------+-------+\r\n| PatientID | int          | NO   | PRI | NULL    |       |\r\n| Name      | varchar(100) | YES  |     | NULL    |       |\r\n| Age       | int          | YES  |     | NULL    |       |\r\n| Diagnosis | varchar(50)  | YES  |     | NULL    |       |\r\n| PhoneNo   | varchar(15)  | YES  |     | NULL    |       |\r\n+-----------+--------------+------+-----+---------+-------+"
+  },
+  {
+    "id": "lab2_q1_s12",
+    "title": "Q1.12 — Drop the Hospital database",
+    "sql": "DROP DATABASE Hospital;",
+    "output": "--------------\r\nDROP DATABASE Hospital\r\n--------------"
+  },
+  {
+    "id": "lab2_q2_s1",
+    "title": "Q2.1 — Create database OnlineShopping",
+    "sql": "CREATE DATABASE OnlineShopping;",
+    "output": "--------------\r\nCREATE DATABASE OnlineShopping\r\n--------------"
+  },
+  {
+    "id": "lab2_q2_s2",
+    "title": "Q2.2 — Create table Product (+ 5 records)",
+    "sql": "USE OnlineShopping;\nCREATE TABLE Product (\n  ProductID INT PRIMARY KEY,\n  ProductName VARCHAR(100),\n  Category VARCHAR(50),\n  Price DECIMAL(8,2),\n  Quantity INT\n);\nINSERT INTO Product VALUES\n (1, 'Wireless Headphones', 'Electronics', 2499.00, 40),\n (2, 'Cotton T-Shirt', 'Apparel', 599.00, 120),\n (3, 'Steel Water Bottle', 'Lifestyle', 850.00, 65),\n (4, 'Running Shoes', 'Footwear', 3299.00, 25),\n (5, 'LED Desk Lamp', 'Electronics', 1499.00, 80);",
+    "output": "--------------\r\nCREATE TABLE Product (\r\n  ProductID INT PRIMARY KEY,\r\n  ProductName VARCHAR(100),\r\n  Category VARCHAR(50),\r\n  Price DECIMAL(8,2),\r\n  Quantity INT\r\n)\r\n--------------\r\n\r\n--------------\r\nINSERT INTO Product VALUES\r\n (1, 'Wireless Headphones', 'Electronics', 2499.00, 40),\r\n (2, 'Cotton T-Shirt', 'Apparel', 599.00, 120),\r\n (3, 'Steel Water Bottle', 'Lifestyle', 850.00, 65),\r\n (4, 'Running Shoes', 'Footwear', 3299.00, 25),\r\n (5, 'LED Desk Lamp', 'Electronics', 1499.00, 80)\r\n--------------"
+  },
+  {
+    "id": "lab2_q2_s3",
+    "title": "Q2.3 — Create table Customer (+ 5 records)",
+    "sql": "USE OnlineShopping;\nCREATE TABLE Customer (\n  CustomerID INT PRIMARY KEY,\n  Name VARCHAR(100),\n  Email VARCHAR(100),\n  City VARCHAR(50)\n);\nINSERT INTO Customer VALUES\n (1001, 'Aditi Rao', 'aditi.rao@mail.com', 'Mumbai'),\n (1002, 'Karan Singh', 'karan.s@mail.com', 'Delhi'),\n (1003, 'Meera Nair', 'meera.n@mail.com', 'Kochi'),\n (1004, 'Dev Patel', 'dev.p@mail.com', 'Ahmedabad'),\n (1005, 'Zoya Ali', 'zoya.a@mail.com', 'Hyderabad');",
+    "output": "--------------\r\nCREATE TABLE Customer (\r\n  CustomerID INT PRIMARY KEY,\r\n  Name VARCHAR(100),\r\n  Email VARCHAR(100),\r\n  City VARCHAR(50)\r\n)\r\n--------------\r\n\r\n--------------\r\nINSERT INTO Customer VALUES\r\n (1001, 'Aditi Rao', 'aditi.rao@mail.com', 'Mumbai'),\r\n (1002, 'Karan Singh', 'karan.s@mail.com', 'Delhi'),\r\n (1003, 'Meera Nair', 'meera.n@mail.com', 'Kochi'),\r\n (1004, 'Dev Patel', 'dev.p@mail.com', 'Ahmedabad'),\r\n (1005, 'Zoya Ali', 'zoya.a@mail.com', 'Hyderabad')\r\n--------------"
+  },
+  {
+    "id": "lab2_q2_s4",
+    "title": "Q2.4 — Display structure of both tables",
+    "sql": "USE OnlineShopping;\nDESC Product;\nDESC Customer;",
+    "output": "--------------\r\nDESC Product\r\n--------------\r\n\r\n+-------------+--------------+------+-----+---------+-------+\r\n| Field       | Type         | Null | Key | Default | Extra |\r\n+-------------+--------------+------+-----+---------+-------+\r\n| ProductID   | int          | NO   | PRI | NULL    |       |\r\n| ProductName | varchar(100) | YES  |     | NULL    |       |\r\n| Category    | varchar(50)  | YES  |     | NULL    |       |\r\n| Price       | decimal(8,2) | YES  |     | NULL    |       |\r\n| Quantity    | int          | YES  |     | NULL    |       |\r\n+-------------+--------------+------+-----+---------+-------+\r\n--------------\r\nDESC Customer\r\n--------------\r\n\r\n+------------+--------------+------+-----+---------+-------+\r\n| Field      | Type         | Null | Key | Default | Extra |\r\n+------------+--------------+------+-----+---------+-------+\r\n| CustomerID | int          | NO   | PRI | NULL    |       |\r\n| Name       | varchar(100) | YES  |     | NULL    |       |\r\n| Email      | varchar(100) | YES  |     | NULL    |       |\r\n| City       | varchar(50)  | YES  |     | NULL    |       |\r\n+------------+--------------+------+-----+---------+-------+"
+  },
+  {
+    "id": "lab2_q2_s5",
+    "title": "Q2.5 — Add Discount column to Product",
+    "sql": "USE OnlineShopping;\nALTER TABLE Product ADD Discount DECIMAL(5,2);",
+    "output": "--------------\r\nALTER TABLE Product ADD Discount DECIMAL(5,2)\r\n--------------"
+  },
+  {
+    "id": "lab2_q2_s6",
+    "title": "Q2.6 — Modify Price to DECIMAL(10,2)",
+    "sql": "USE OnlineShopping;\nALTER TABLE Product MODIFY Price DECIMAL(10,2);",
+    "output": "--------------\r\nALTER TABLE Product MODIFY Price DECIMAL(10,2)\r\n--------------"
+  },
+  {
+    "id": "lab2_q2_s7",
+    "title": "Q2.7 — Rename Quantity to Stock",
+    "sql": "USE OnlineShopping;\nALTER TABLE Product RENAME COLUMN Quantity TO Stock;",
+    "output": "--------------\r\nALTER TABLE Product RENAME COLUMN Quantity TO Stock\r\n--------------"
+  },
+  {
+    "id": "lab2_q2_s8",
+    "title": "Q2.8 — Add PhoneNo to Customer",
+    "sql": "USE OnlineShopping;\nALTER TABLE Customer ADD PhoneNo VARCHAR(15);",
+    "output": "--------------\r\nALTER TABLE Customer ADD PhoneNo VARCHAR(15)\r\n--------------"
+  },
+  {
+    "id": "lab2_q2_s9",
+    "title": "Q2.9 — Remove City column from Customer",
+    "sql": "USE OnlineShopping;\nALTER TABLE Customer DROP COLUMN City;",
+    "output": "--------------\r\nALTER TABLE Customer DROP COLUMN City\r\n--------------"
+  },
+  {
+    "id": "lab2_q2_s10",
+    "title": "Q2.10 — Rename Product to ProductDetails",
+    "sql": "USE OnlineShopping;\nRENAME TABLE Product TO ProductDetails;",
+    "output": "--------------\r\nRENAME TABLE Product TO ProductDetails\r\n--------------"
+  },
+  {
+    "id": "lab2_q2_s11",
+    "title": "Q2.11 — Drop the Customer table",
+    "sql": "USE OnlineShopping;\nDROP TABLE Customer;",
+    "output": "--------------\r\nDROP TABLE Customer\r\n--------------"
+  },
+  {
+    "id": "lab2_q2_s12",
+    "title": "Q2.12 — Show remaining tables + structure",
+    "sql": "USE OnlineShopping;\nSHOW TABLES;\nDESC ProductDetails;",
+    "output": "--------------\r\nSHOW TABLES\r\n--------------\r\n\r\n+--------------------------+\r\n| Tables_in_onlineshopping |\r\n+--------------------------+\r\n| productdetails           |\r\n+--------------------------+\r\n--------------\r\nDESC ProductDetails\r\n--------------\r\n\r\n+-------------+---------------+------+-----+---------+-------+\r\n| Field       | Type          | Null | Key | Default | Extra |\r\n+-------------+---------------+------+-----+---------+-------+\r\n| ProductID   | int           | NO   | PRI | NULL    |       |\r\n| ProductName | varchar(100)  | YES  |     | NULL    |       |\r\n| Category    | varchar(50)   | YES  |     | NULL    |       |\r\n| Price       | decimal(10,2) | YES  |     | NULL    |       |\r\n| Stock       | int           | YES  |     | NULL    |       |\r\n| Discount    | decimal(5,2)  | YES  |     | NULL    |       |\r\n+-------------+---------------+------+-----+---------+-------+"
+  },
+  {
+    "id": "lab2_q2_s13",
+    "title": "Q2.13 — Drop the OnlineShopping database",
+    "sql": "DROP DATABASE OnlineShopping;",
+    "output": "--------------\r\nDROP DATABASE OnlineShopping\r\n--------------"
+  }
+]

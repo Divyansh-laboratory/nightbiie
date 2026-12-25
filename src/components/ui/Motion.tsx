@@ -80,3 +80,36 @@ export function StaggerItem({
   }
   return <motion.div variants={variants} className={className}>{children}</motion.div>
 }
+
+/**
+ * Pausable marquee ticker. Scrolls content horizontally; pauses on hover and
+ * renders static (no scroll) under prefers-reduced-motion.
+ */
+export function Ticker({
+  items,
+  className,
+  duration = 22,
+}: {
+  items: string[]
+  className?: string
+  duration?: number
+}) {
+  const reduced = useReducedMotion()
+  if (reduced) {
+    return (
+      <div className={className}>
+        <div className="flex flex-wrap gap-x-6 gap-y-1">{items.map((t, i) => <span key={i}>{t}</span>)}</div>
+      </div>
+    )
+  }
+  const doubled = [...items, ...items]
+  return (
+    <div className={className} data-ticker="true">
+      <div className="ticker-track" style={{ animationDuration: `${duration}s` }}>
+        {doubled.map((t, i) => (
+          <span key={i} className="ticker-item">{t}</span>
+        ))}
+      </div>
+    </div>
+  )
+}
