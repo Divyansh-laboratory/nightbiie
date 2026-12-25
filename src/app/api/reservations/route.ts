@@ -16,21 +16,55 @@ export async function POST(request: Request) {
     }
 
     const db = getDb();
-    const reserve = db.transaction(() => {
-      const item = db.prepare("SELECT id, quantity FROM items WHERE id = ? AND active = 1 AND is_archived = 0").get(item_id) as { id: string; quantity: number } | undefined;
-      if (!item || item.quantity < 1) return null;
-      const updated = db.prepare("UPDATE items SET quantity = quantity - 1 WHERE id = ? AND quantity > 0").run(item_id);
-      if (updated.changes !== 1) return null;
-      let code = makeCode();
-      while (db.prepare("SELECT 1 FROM reservations WHERE code = ?").get(code)) code = makeCode();
-      const id = `reservation-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-      db.prepare(`INSERT INTO reservations (id, item_id, code, customer_name, customer_phone, status)
-                  VALUES (?, ?, ?, ?, ?, 'active')`).run(id, item_id, code, String(customerName).trim(), String(customerPhone).trim());
-      return { id, code };
-    })();
 
-    if (!reserve) return NextResponse.json({ error: "This tray just sold out" }, { status: 409 });
-    return NextResponse.json({ success: true, reservation: reserve }, { status: 201 });
+    // Read current item stock
+    const { data: item, error: fetchError } = await db
+      .from("items")
+      .select("id, quantity")
+      .eq("id", item_id)
+      .eq("active", true)
+      .eq("is_archived", false)
+      .single();
+
+    if (fetchError || !item || item.quantity < 1) {
+      return NextResponse.json({ error: "This tray just sold out" }, { status: 409 });
+    }
+
+    // Decrement stock
+    const { error: updateError } = await db
+      .from("items")
+      .update({ quantity: item.quantity - 1 })
+      .eq("id", item_id)
+      .gt("quantity", 0);
+
+    if (updateError) {
+      return NextResponse.json({ error: "This tray just sold out" }, { status: 409 });
+    }
+
+    const code = makeCode();
+    const id = `reservation-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+    const { error: insertError } = await db
+      .from("reservations")
+      .insert({
+        id,
+        item_id,
+        code,
+        customer_name: String(customerName).trim(),
+        customer_phone: String(customerPhone).trim(),
+        status: "active",
+      });
+
+    if (insertError) {
+      // Revert stock if reservation fails
+      await db
+        .from("items")
+        .update({ quantity: item.quantity })
+        .eq("id", item_id);
+      throw insertError;
+    }
+
+    return NextResponse.json({ success: true, reservation: { id, code } }, { status: 201 });
   } catch (error) {
     console.error("Create reservation error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });

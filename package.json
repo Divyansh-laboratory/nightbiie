@@ -12,6 +12,8 @@
     "test:e2e": "node scripts/e2e-nightbite.mjs"
   },
   "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "@supabase/supabase-js": "^2.121.0",
     "better-sqlite3": "^13.2.0",
     "clsx": "^2.1.1",
     "framer-motion": "^15.0.3",

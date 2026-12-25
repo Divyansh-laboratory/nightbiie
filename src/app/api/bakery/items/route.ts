@@ -15,11 +15,14 @@ export async function POST(request: Request) {
 
     const db = getDb();
 
-    const bakery = db
-      .prepare("SELECT id, approved FROM bakeries WHERE id = ?")
-      .get(bakery_id) as { id: string; approved: number } | undefined;
+    // Verify bakery exists and is approved
+    const { data: bakery, error: bakeryError } = await db
+      .from("bakeries")
+      .select("id, approved")
+      .eq("id", bakery_id)
+      .single();
 
-    if (!bakery) {
+    if (bakeryError || !bakery) {
       return NextResponse.json({ error: "Bakery not found" }, { status: 404 });
     }
 
@@ -28,10 +31,21 @@ export async function POST(request: Request) {
     }
 
     const id = `item-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-    db.prepare(
-      `INSERT INTO items (id, bakery_id, name, price, quantity, pickup_time, delivery_available, category)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
-    ).run(id, bakery_id, name, price, quantity, resolvedPickupTime, delivery_available ? 1 : 0, category || "Bakery");
+
+    const { error: insertError } = await db
+      .from("items")
+      .insert({
+        id,
+        bakery_id,
+        name,
+        price,
+        quantity,
+        pickup_time: resolvedPickupTime,
+        delivery_available: Boolean(delivery_available),
+        category: category || "Bakery"
+      });
+
+    if (insertError) throw insertError;
 
     return NextResponse.json({ success: true, item: { id, name, price, quantity } });
   } catch (error) {
@@ -48,29 +62,49 @@ export async function GET(request: Request) {
     const db = getDb();
 
     if (bakery_id) {
-      const items = db
-        .prepare(
-          `SELECT i.id, i.name, i.price, i.quantity, i.pickup_time, i.pickup_time as handoffTime,
-                  i.category, i.is_collected, i.is_collected as isCollected, i.delivery_available, i.active, i.created_at,
-                  b.name as bakery_name, b.area as bakery_area
-           FROM items i JOIN bakeries b ON i.bakery_id = b.id
-           WHERE i.bakery_id = ? ORDER BY i.created_at DESC`
-        )
-        .all(bakery_id);
-      return NextResponse.json({ items });
+      const { data: items, error } = await db
+        .from("items")
+        .select(`
+          id, name, price, quantity, pickup_time,
+          category, is_collected, delivery_available, active, created_at,
+          bakeries (name, area)
+        `)
+        .eq("bakery_id", bakery_id)
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      // Map Supabase relation format to match expected API shape
+      const formattedItems = (items || []).map((item: any) => ({
+        ...item,
+        handoffTime: item.pickup_time,
+        isCollected: item.is_collected,
+        bakery_name: item.bakeries?.name,
+        bakery_area: item.bakeries?.area
+      }));
+
+      return NextResponse.json({ items: formattedItems });
     }
 
-    const items = db
-      .prepare(
-        `SELECT i.id, i.name, i.price, i.quantity, i.pickup_time, i.pickup_time as handoffTime,
-                i.category, i.is_collected, i.is_collected as isCollected, i.delivery_available, i.active, i.created_at,
-                b.name as bakery_name, b.area as bakery_area
-         FROM items i JOIN bakeries b ON i.bakery_id = b.id
-         WHERE i.active = 1 AND i.quantity > 0 ORDER BY i.created_at DESC`
-      )
-      .all();
+    const { data: items, error } = await db
+      .from("items")
+      .select(`
+        id, name, price, quantity, pickup_time, category,
+        bakeries (name, area)
+      `)
+      .eq("active", true)
+      .gt("quantity", 0)
+      .order("created_at", { ascending: false });
 
-    return NextResponse.json({ items });
+    if (error) throw error;
+
+    const formattedItems = (items || []).map((item: any) => ({
+      ...item,
+      bakery_name: item.bakeries?.name,
+      bakery_area: item.bakeries?.area
+    }));
+
+    return NextResponse.json({ items: formattedItems });
   } catch (error) {
     console.error("Get items error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });

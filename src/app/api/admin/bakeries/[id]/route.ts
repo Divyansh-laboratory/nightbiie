@@ -8,8 +8,14 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     if (typeof body.approved !== "boolean") {
       return NextResponse.json({ error: "approved must be boolean" }, { status: 400 });
     }
-    const result = getDb().prepare("UPDATE bakeries SET approved = ? WHERE id = ?").run(body.approved ? 1 : 0, id);
-    if (result.changes !== 1) return NextResponse.json({ error: "Bakery not found" }, { status: 404 });
+
+    const { error } = await getDb()
+      .from("bakeries")
+      .update({ approved: body.approved })
+      .eq("id", id);
+
+    if (error) throw error;
+
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Update bakery error:", error);
