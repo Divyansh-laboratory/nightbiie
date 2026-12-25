@@ -197,11 +197,41 @@ body {
   to { transform: translateX(-50%); }
 }
 
+.animate-marquee {
+  animation: marquee 26s linear infinite;
+}
+@keyframes marquee-26s {
+  to { transform: translateX(-50%); }
+}
+
+/* ----------------------------------------------------------------
+   Pausable ticker (used by the Ticker motion component)
+---------------------------------------------------------------- */
+.ticker-item {
+  display: inline-block;
+  padding: 0 1.25rem;
+  white-space: nowrap;
+}
+.ticker-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: ticker-scroll linear infinite;
+  animation-play-state: running;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 /* ----------------------------------------------------------------
    Reduced-motion: kill parallax, marquee, smooth scroll
 ---------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   .marquee-track { animation: none; }
+  .ticker-track { animation: none; }
   .cursor-dot, .cursor-outline { display: none !important; }
 }

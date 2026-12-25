@@ -1,31 +1,64 @@
-# NightBite
+# NightBite v2
 
-NightBite is a late-night bakery marketplace connector operating in Ghaziabad as its first pilot area. It does not buy, store, or resell food; instead, it connects hungry customers directly with independent bakeries operating past normal hours.
+NightBite is a late-night bakery marketplace connector operating in Ghaziabad as its pilot area (9:30 PM – 11:30 PM IST order window). It connects hungry customers directly with independent bakeries operating past normal hours. NightBite never buys, stores, or resells food—all orders are pay-at-pickup.
 
-## Key Features & Architecture
+## Architecture & Tech Stack
 
-- **Next.js 16.5.3 App Router** with React 19 and Tailwind CSS v4.
-- **Strict Pilot-Honesty Constraints**: Explicitly labels demo data as "Sample", positions Ghaziabad as the first pilot area, and treats the 20% economics figure as a planning assumption to be validated.
-- **Interactive Demos**: Closing Clock, Phone Demo marketplace simulation, Merchant Stepper, Econ Loop, Expansion Map, and Pilot Tracker.
-- **Smooth Scrolling & Motion**: Lenis smooth scroll provider combined with Framer Motion primitives (`FadeUp`, `Stagger`, `MagneticButton`).
+- **Framework**: Next.js 16.5.3 (App Router, Turbopack, Partial Prerender)
+- **UI & Motion**: React 19, Tailwind CSS v4, Framer Motion primitives (`FadeUp`, `Stagger`, `Ticker`)
+- **Database**: SQLite via `better-sqlite3` (WAL mode, foreign keys ON) with zero-config fallback when Supabase env vars are absent.
+- **Branch**: `nightbite-v2`
 
 ## Getting Started
 
-1. Install dependencies:
+1. **Install dependencies**:
    ```bash
    npm install
    ```
 
-2. Run the development server:
+2. **Seed the database with sample pilot data**:
+   ```bash
+   npm run seed
+   ```
+
+3. **Run the development server**:
    ```bash
    npm run dev
    ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-3. Open [http://localhost:3000](http://localhost:3000) in your browser.
+## Testing & Verification
 
-## Photo Drop-in List
+- **API & Concurrency Unit Tests**:
+  ```bash
+  npm test
+  ```
+  *(Tests bakery isolation, PII separation, and atomic concurrency where two simultaneous reservations for the last item result in exactly one success).*
 
-To replace placeholder illustrations and simulated product cards with real bakery imagery during pilot rollout:
-- `src/components/demos/PhoneDemo.tsx`: Replace simulated late-night bakery menu items with actual photography from Ghaziabad partner bakeries.
-- `src/components/demos/MerchantStepper.tsx`: Update onboarding illustrations with real storefront captures.
-- `src/app/page.tsx`: Add hero bakery background imagery if desired.
+- **End-to-End Test Suite**:
+  ```bash
+  npm run test:e2e
+  ```
+  *(Boots local dev server, seeds sample data, exercises bakery login, item creation, reservations, cancellation, and refunding).*
+
+- **Typecheck & Production Build**:
+  ```bash
+  npx tsc --noEmit
+  npm run build
+  ```
+
+- **Linting**:
+  ```bash
+  npm run lint
+  ```
+
+## API Routes Overview
+
+- `GET /api/trays` — Public active trays (excludes phone numbers)
+- `POST /api/reservations` — Atomic reservation with unique pickup code (`NB-XXXXXX`)
+- `GET /api/reservations/[code]` — Reservation status and cancel / refund
+- `POST /api/bakery/login` — Bakery authentication (HTTP-only session cookie)
+- `POST /api/bakery/items` — List closing items (<1 min)
+- `PATCH /api/bakery/items/[id]` — Update stock / collect status
+- `POST /api/bakery/close-night` — Archive remaining unsold stock
+- `GET /api/admin/bakeries` — Pilot bakery approval management
