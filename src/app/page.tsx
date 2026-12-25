@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useMemo } from "react"
 import Link from "next/link"
-import { FadeUp, Stagger, StaggerItem } from "@/components/ui/Motion"
 
 const PLUM = "#2A2238"
 const STRAWBERRY = "#FF6B8B"
@@ -193,17 +192,16 @@ export default function Home() {
 
       {/* Hero */}
       <section className="flex flex-wrap items-center gap-16 md:gap-32 p-4 md:p-12 bg-gradient-to-b from-bg to-[#FFE7DA]">
-        <FadeUp delay={0.05}>
-          <div className="flex-1 min-w-[300px]">
+        <div className="flex-1 min-w-[300px]">
           <span className="inline-block rounded-full bg-mint border-2 border-ink px-4 py-1.5 text-xs font-bold text-ink mb-4">
             Ghaziabad pilot area · 9:30–11:30 PM IST
           </span>
           <h1 className="font-[var(--font-fredoka)] text-[clamp(40px,6vw,76px)] font-bold leading-[1.02] text-ink mb-4">
-            Real{" "}
+            Give good food a{" "}
             <span className="inline-block py-1 px-3 rounded-18 border-3 border-ink bg-butter transform -rotate-2">
-              bakery
+              better
             </span>{" "}
-            items, straight from the counter at closing.
+            last 30 minutes.
           </h1>
           <p className="text-[20px] leading-relaxed max-w-md mb-6 text-ink">
             Real bakery items, priced and counted by the bakery. Still warm. Still good. Pickup first, delivery where it works locally.
@@ -223,7 +221,6 @@ export default function Home() {
             </a>
           </div>
         </div>
-        </FadeUp>
         <div className="flex-1 flex flex-col items-center gap-4 md:gap-6">
           <svg viewBox="0 0 360 250" width="100%" style={{ maxWidth: 440 }} aria-hidden="true">
             <circle cx="290" cy="50" r="34" fill={BUTTER} stroke={PLUM} strokeWidth="3" />
@@ -317,8 +314,7 @@ export default function Home() {
           </div>
           <div className="flex gap-6 flex-wrap">
             {filteredItems.map((item) => (
-              <StaggerItem key={item.name}>
-                <div
+              <div
                 key={item.name}
                 className={`flex-1 basis-[270px] max-w-[400px] border-2.5 border-ink rounded-[32px] p-5 shadow-[0_7px_0_#2A2238] hover:transform hover:-translate-6 hover:-rotate-1 transition-transform duration-200`}
                 style={{ backgroundColor: item.tint }}
@@ -381,7 +377,6 @@ export default function Home() {
                   ) : null}
                 </div>
               </div>
-              </StaggerItem>
             ))}
           </div>
         </div>
@@ -633,21 +628,14 @@ export default function Home() {
                   onClick={handleSubmit}
                   disabled={submitting}
                 >
-                  {submitting ? (
-                    <>
-                      <span aria-hidden="true" className="inline-block h-4 w-4 rounded-full border-2 border-current border-t-transparent align-[-0.4em] mr-2 animate-spin motion-reduce:animate-none" />
-                      Joining...
-                    </>
-                  ) : (
-                    "Join the waitlist"
-                  )}
+                  {submitting ? "Joining..." : "Join the waitlist"}
                 </button>
               </div>
             </>
           )}
           {sent && (
             <p className="font-[var(--font-fredoka)] text-2xl font-bold text-ink mt-8">
-              <span aria-hidden="true" className="mr-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-mint border-2.5 border-ink align-middle text-base">✓</span>You’re on the list. We’ll be in touch before the pilot starts.
+              You’re on the list. We’ll be in touch before the pilot starts.
             </p>
           )}
         </div>
