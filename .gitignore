@@ -24,10 +24,11 @@
 .DS_Store
 *.pem
 
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# local secrets and mcp config
+.mcp.json
+.env.local
+nightbite.db*
+
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
@@ -40,6 +41,12 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# local SQLite database (runtime artifact, never commit)
+/nightbite.db
+/nightbite.db-wal
+/nightbite.db-shm
+
 .vercel
 .env*
 .next-server.log
+vercel-recovery-codes-*.txt

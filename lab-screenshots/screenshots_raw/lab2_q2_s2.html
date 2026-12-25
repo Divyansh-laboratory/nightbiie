@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+  <style>
+    body { background: #000; margin: 0; padding: 0; overflow: hidden; }
+    #terminal { width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="terminal"></div>
+  <script>
+    const term = new Terminal({ fontSize: 16, fontFamily: 'Consolas, monospace', theme: { background: '#000000' } });
+    term.open(document.getElementById('terminal'));
+    // Inject content
+    const content = `USE OnlineShopping;\r\nCREATE TABLE Product (\r\n  ProductID INT PRIMARY KEY,\r\n  ProductName VARCHAR(100),\r\n  Category VARCHAR(50),\r\n  Price DECIMAL(8,2),\r\n  Quantity INT\r\n);\r\nINSERT INTO Product VALUES\r\n (1, \'Wireless Headphones\', \'Electronics\', 2499.00, 40),\r\n (2, \'Cotton T-Shirt\', \'Apparel\', 599.00, 120),\r\n (3, \'Steel Water Bottle\', \'Lifestyle\', 850.00, 65),\r\n (4, \'Running Shoes\', \'Footwear\', 3299.00, 25),\r\n (5, \'LED Desk Lamp\', \'Electronics\', 1499.00, 80);\\r\\n--------------\r\nCREATE TABLE Product (\r\n  ProductID INT PRIMARY KEY,\r\n  ProductName VARCHAR(100),\r\n  Category VARCHAR(50),\r\n  Price DECIMAL(8,2),\r\n  Quantity INT\r\n)\r\n--------------\r\n\r\n--------------\r\nINSERT INTO Product VALUES\r\n (1, \'Wireless Headphones\', \'Electronics\', 2499.00, 40),\r\n (2, \'Cotton T-Shirt\', \'Apparel\', 599.00, 120),\r\n (3, \'Steel Water Bottle\', \'Lifestyle\', 850.00, 65),\r\n (4, \'Running Shoes\', \'Footwear\', 3299.00, 25),\r\n (5, \'LED Desk Lamp\', \'Electronics\', 1499.00, 80)\r\n--------------\\r\\nmysql> `;
+    term.write(content);
+  </script>
+</body>
+</html>

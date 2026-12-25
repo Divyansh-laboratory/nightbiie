@@ -1,0 +1,22 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+  <style>
+    body { background: #000; margin: 0; padding: 0; overflow: hidden; }
+    #terminal { width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="terminal"></div>
+  <script>
+    const term = new Terminal({ fontSize: 16, fontFamily: 'Consolas, monospace', theme: { background: '#000000' } });
+    term.open(document.getElementById('terminal'));
+    // Inject content
+    const content = `USE OnlineShopping;\r\nCREATE TABLE Customer (\r\n  CustomerID INT PRIMARY KEY,\r\n  Name VARCHAR(100),\r\n  Email VARCHAR(100),\r\n  City VARCHAR(50)\r\n);\r\nINSERT INTO Customer VALUES\r\n (1001, \'Aditi Rao\', \'aditi.rao@mail.com\', \'Mumbai\'),\r\n (1002, \'Karan Singh\', \'karan.s@mail.com\', \'Delhi\'),\r\n (1003, \'Meera Nair\', \'meera.n@mail.com\', \'Kochi\'),\r\n (1004, \'Dev Patel\', \'dev.p@mail.com\', \'Ahmedabad\'),\r\n (1005, \'Zoya Ali\', \'zoya.a@mail.com\', \'Hyderabad\');\\r\\n--------------\r\nCREATE TABLE Customer (\r\n  CustomerID INT PRIMARY KEY,\r\n  Name VARCHAR(100),\r\n  Email VARCHAR(100),\r\n  City VARCHAR(50)\r\n)\r\n--------------\r\n\r\n--------------\r\nINSERT INTO Customer VALUES\r\n (1001, \'Aditi Rao\', \'aditi.rao@mail.com\', \'Mumbai\'),\r\n (1002, \'Karan Singh\', \'karan.s@mail.com\', \'Delhi\'),\r\n (1003, \'Meera Nair\', \'meera.n@mail.com\', \'Kochi\'),\r\n (1004, \'Dev Patel\', \'dev.p@mail.com\', \'Ahmedabad\'),\r\n (1005, \'Zoya Ali\', \'zoya.a@mail.com\', \'Hyderabad\')\r\n--------------\\r\\nmysql> `;
+    term.write(content);
+  </script>
+</body>
+</html>

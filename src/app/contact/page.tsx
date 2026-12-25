@@ -5,8 +5,9 @@ export const metadata = {
 
 export default function ContactPage() {
   // Called by Next.js App Router routing for /contact.
-  // No existing contact page serves this purpose.
-  // User instruction: Build the NightBite late-night bakery marketplace marketing website in Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, GSAP ScrollTrigger, and Lenis, following strict pilot-honesty constraints.
+  // Contact email comes from NEXT_PUBLIC_CONTACT_EMAIL; if unset, no address is shown.
+  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL
+  const showEmail = contactEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)
   return (
     <main className="min-h-screen bg-night text-ink pt-32 pb-20 px-4 sm:px-6">
       <div className="max-w-3xl mx-auto space-y-8">
@@ -18,8 +19,18 @@ export default function ContactPage() {
         <div className="rounded-xl border border-hairline bg-night-soft p-6 sm:p-8 space-y-4">
           <h2 className="text-lg font-medium text-ink">Pilot Operations Office</h2>
           <p className="text-sm text-ink-soft leading-relaxed">
-            Ghaziabad, Uttar Pradesh, India<br />
-            Email: <a href="mailto:pilot@nightbite.app" className="text-mint hover:underline">pilot@nightbite.app</a>
+            Ghaziabad, Uttar Pradesh, India
+            {showEmail ? (
+              <>
+                <br />
+                Email: <a href={`mailto:${contactEmail}`} className="text-mint hover:underline">{contactEmail}</a>
+              </>
+            ) : (
+              <>
+                <br />
+                Reach us through the waitlist form on the homepage.
+              </>
+            )}
           </p>
           <p className="text-sm text-ink-soft leading-relaxed">
             Response time: Usually within 24 hours during pilot preparation phases.

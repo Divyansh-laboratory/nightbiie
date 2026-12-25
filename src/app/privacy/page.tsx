@@ -31,7 +31,7 @@ export default function PrivacyPage() {
 
           <h2 className="text-lg font-medium text-ink">4. Contact Us</h2>
           <p>
-            If you have any questions about this Privacy Policy, please reach out to us at pilot@nightbite.app.
+            If you have any questions about this Privacy Policy, please reach out through the waitlist form on the homepage.
           </p>
         </section>
       </div>
