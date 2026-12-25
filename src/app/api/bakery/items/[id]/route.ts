@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { getDb } from "@/lib/db";
+import { getDb, initSchema } from "@/lib/db";
 
 export async function PATCH(
   request: Request,
@@ -13,8 +13,12 @@ export async function PATCH(
     const { id } = await params;
     const body = await request.json();
     const db = getDb();
-    const item = db.prepare("SELECT id FROM items WHERE id = ? AND bakery_id = ?").get(id, bakeryId);
-    if (!item) return NextResponse.json({ error: "Item not found" }, { status: 404 });
+    await initSchema();
+    const itemResult = await db.execute({
+      sql: "SELECT id FROM items WHERE id = ? AND bakery_id = ?",
+      args: [id, bakeryId],
+    });
+    if (!itemResult.rows.length) return NextResponse.json({ error: "Item not found" }, { status: 404 });
 
     const updates: string[] = [];
     const values: (string | number)[] = [];
@@ -32,7 +36,10 @@ export async function PATCH(
     }
     if (!updates.length) return NextResponse.json({ error: "No valid updates" }, { status: 400 });
     values.push(id, bakeryId);
-    db.prepare(`UPDATE items SET ${updates.join(", ")} WHERE id = ? AND bakery_id = ?`).run(...values);
+    await db.execute({
+      sql: `UPDATE items SET ${updates.join(", ")} WHERE id = ? AND bakery_id = ?`,
+      args: values,
+    });
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Update item error:", error);
