@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { getDb, initSchema } from "@/lib/db";
+import { getDb } from "@/lib/db";
 
 export async function PATCH(
   request: Request,
@@ -12,34 +12,44 @@ export async function PATCH(
 
     const { id } = await params;
     const body = await request.json();
-    const db = getDb();
-    await initSchema();
-    const itemResult = await db.execute({
-      sql: "SELECT id FROM items WHERE id = ? AND bakery_id = ?",
-      args: [id, bakeryId],
-    });
-    if (!itemResult.rows.length) return NextResponse.json({ error: "Item not found" }, { status: 404 });
 
-    const updates: string[] = [];
-    const values: (string | number)[] = [];
+    const db = getDb();
+
+    // First verify the item belongs to this bakery
+    const { data: item, error: fetchError } = await db
+      .from("items")
+      .select("id")
+      .eq("id", id)
+      .eq("bakery_id", bakeryId)
+      .single();
+
+    if (fetchError || !item) {
+      return NextResponse.json({ error: "Item not found" }, { status: 404 });
+    }
+
+    const updates: Record<string, any> = {};
     if (typeof body.quantity === "number" && Number.isInteger(body.quantity) && body.quantity >= 0) {
-      updates.push("quantity = ?");
-      values.push(body.quantity);
+      updates.quantity = body.quantity;
     }
-    if (typeof body.isCollected === "number") {
-      updates.push("is_collected = ?");
-      values.push(body.isCollected ? 1 : 0);
+    if (typeof body.isCollected === "number" || typeof body.isCollected === "boolean") {
+      updates.is_collected = Boolean(body.isCollected);
     }
-    if (typeof body.active === "number") {
-      updates.push("active = ?");
-      values.push(body.active ? 1 : 0);
+    if (typeof body.active === "number" || typeof body.active === "boolean") {
+      updates.active = Boolean(body.active);
     }
-    if (!updates.length) return NextResponse.json({ error: "No valid updates" }, { status: 400 });
-    values.push(id, bakeryId);
-    await db.execute({
-      sql: `UPDATE items SET ${updates.join(", ")} WHERE id = ? AND bakery_id = ?`,
-      args: values,
-    });
+
+    if (!Object.keys(updates).length) {
+      return NextResponse.json({ error: "No valid updates" }, { status: 400 });
+    }
+
+    const { error: updateError } = await db
+      .from("items")
+      .update(updates)
+      .eq("id", id)
+      .eq("bakery_id", bakeryId);
+
+    if (updateError) throw updateError;
+
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Update item error:", error);

@@ -1,20 +1,34 @@
 import { NextResponse } from "next/server";
-import { getDb, initSchema } from "@/lib/db";
+import { getDb } from "@/lib/db";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ code: string }> }) {
   try {
     const { code } = await params;
-    const db = getDb();
-    await initSchema();
-    const result = await db.execute({
-      sql: `SELECT r.id, r.code AS reservationCode, r.customer_name AS customerName, r.status,
-                  i.name AS itemName, i.price, i.pickup_time AS handoffTime
-            FROM reservations r JOIN items i ON i.id = r.item_id WHERE r.code = ?`,
-      args: [code],
+    const { data: reservation, error } = await getDb()
+      .from("reservations")
+      .select(`
+        id, code, customer_name, status,
+        items (name, price, pickup_time)
+      `)
+      .eq("code", code)
+      .single();
+
+    if (error || !reservation) return NextResponse.json({ error: "Reservation not found" }, { status: 404 });
+
+    const itemData = reservation.items as unknown as { name: string; price: number; pickup_time: string } | null;
+
+    return NextResponse.json({
+      success: true,
+      reservation: {
+        id: reservation.id,
+        reservationCode: reservation.code,
+        customerName: reservation.customer_name,
+        status: reservation.status,
+        itemName: itemData?.name,
+        price: itemData?.price,
+        handoffTime: itemData?.pickup_time
+      }
     });
-    const reservation = result.rows[0];
-    if (!reservation) return NextResponse.json({ error: "Reservation not found" }, { status: 404 });
-    return NextResponse.json({ success: true, reservation });
   } catch (error) {
     console.error("Get reservation error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
@@ -25,23 +39,38 @@ export async function DELETE(_request: Request, { params }: { params: Promise<{ 
   try {
     const { code } = await params;
     const db = getDb();
-    await initSchema();
-    const check = await db.execute({
-      sql: "SELECT item_id FROM reservations WHERE code = ? AND status = 'active'",
-      args: [code],
-    });
-    const reservation = check.rows[0] as unknown as { item_id: string } | undefined;
-    if (!reservation) return NextResponse.json({ error: "Active reservation not found" }, { status: 404 });
-    await db.batch([
-      {
-        sql: "UPDATE reservations SET status = 'cancelled' WHERE code = ? AND status = 'active'",
-        args: [code],
-      },
-      {
-        sql: "UPDATE items SET quantity = quantity + 1 WHERE id = ? AND active = 1",
-        args: [reservation.item_id],
-      }
-    ]);
+
+    const { data: reservation, error: fetchError } = await db
+      .from("reservations")
+      .select("item_id")
+      .eq("code", code)
+      .eq("status", "active")
+      .single();
+
+    if (fetchError || !reservation) return NextResponse.json({ error: "Active reservation not found" }, { status: 404 });
+
+    // Update reservation status
+    const { error: resError } = await db
+      .from("reservations")
+      .update({ status: 'cancelled' })
+      .eq("code", code);
+
+    if (resError) throw resError;
+
+    // Get item's current quantity
+    const { data: item } = await db
+      .from("items")
+      .select("quantity")
+      .eq("id", reservation.item_id)
+      .single();
+
+    if (item) {
+      await db
+        .from("items")
+        .update({ quantity: item.quantity + 1 })
+        .eq("id", reservation.item_id);
+    }
+
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Cancel reservation error:", error);

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getDb, initSchema } from "@/lib/db";
+import { getDb } from "@/lib/db";
 
 export async function POST(request: Request) {
   try {
@@ -10,19 +10,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Missing credentials" }, { status: 400 });
     }
 
-    const db = getDb();
-    await initSchema();
-    const result = await db.execute({
-      sql: "SELECT id, name, phone, area, approved FROM bakeries WHERE id = ?",
-      args: [username],
-    });
-    const bakery = result.rows[0] as unknown as { id: string; name: string; phone: string; area: string; approved: number } | undefined;
+    const { data: bakery, error } = await getDb()
+      .from("bakeries")
+      .select("id, name, phone, area, approved")
+      .eq("id", username)
+      .single();
 
-    if (!bakery) {
+    if (error || !bakery) {
       return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
     }
 
-    // Simple password check for pilot (password = bakery id for demo)
     if (password !== bakery.id) {
       return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
     }

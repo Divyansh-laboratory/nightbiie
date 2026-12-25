@@ -1,90 +1,77 @@
-import { createClient, Client } from "@libsql/client";
+import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
-let db: Client | null = null;
+let supabase: SupabaseClient | null = null;
 
-export function getDb(): Client {
-  if (db) return db;
+export function getDb(): SupabaseClient {
+  if (supabase) return supabase;
 
-  const url = process.env.TURSO_DATABASE_URL || "file:nightbite.db";
-  const authToken = process.env.TURSO_AUTH_TOKEN;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  db = createClient({
-    url,
-    authToken,
+  if (!url || !key) {
+    throw new Error("Missing Supabase environment variables");
+  }
+
+  supabase = createClient(url, key, {
+    auth: {
+      persistSession: false,
+    },
   });
 
-  return db;
+  return supabase;
 }
 
-export async function initSchema() {
-  const client = getDb();
-  await client.execute(`
-    CREATE TABLE IF NOT EXISTS bakeries (
-      id TEXT PRIMARY KEY,
-      name TEXT NOT NULL,
-      phone TEXT NOT NULL,
-      area TEXT NOT NULL,
-      approved INTEGER NOT NULL DEFAULT 0,
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
-    );
-  `);
-
-  await client.execute(`
-    CREATE TABLE IF NOT EXISTS items (
-      id TEXT PRIMARY KEY,
-      bakery_id TEXT NOT NULL,
-      name TEXT NOT NULL,
-      price INTEGER NOT NULL,
-      quantity INTEGER NOT NULL,
-      pickup_time TEXT NOT NULL,
-      delivery_available INTEGER NOT NULL DEFAULT 0,
-      category TEXT NOT NULL DEFAULT 'Bakery',
-      is_collected INTEGER NOT NULL DEFAULT 0,
-      active INTEGER NOT NULL DEFAULT 1,
-      is_archived INTEGER NOT NULL DEFAULT 0,
-      created_at TEXT NOT NULL DEFAULT (datetime('now')),
-      FOREIGN KEY (bakery_id) REFERENCES bakeries(id)
-    );
-  `);
-
-  await client.execute(`
-    CREATE TABLE IF NOT EXISTS reservations (
-      id TEXT PRIMARY KEY,
-      item_id TEXT NOT NULL,
-      code TEXT NOT NULL UNIQUE,
-      customer_name TEXT NOT NULL,
-      customer_phone TEXT NOT NULL,
-      status TEXT NOT NULL DEFAULT 'reserved',
-      created_at TEXT NOT NULL DEFAULT (datetime('now')),
-      FOREIGN KEY (item_id) REFERENCES items(id)
-    );
-  `);
-
-  await client.execute(`
-    CREATE TABLE IF NOT EXISTS waitlist (
-      id TEXT PRIMARY KEY,
-      name TEXT NOT NULL,
-      email TEXT,
-      role TEXT NOT NULL,
-      business_name TEXT,
-      location TEXT NOT NULL,
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
-    );
-  `);
-
-  await client.execute(`
-    CREATE TABLE IF NOT EXISTS admin_users (
-      id TEXT PRIMARY KEY,
-      username TEXT NOT NULL UNIQUE,
-      password_hash TEXT NOT NULL,
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
-    );
-  `);
-}
-
-export async function closeDb() {
-  if (db) {
-    db.close();
-    db = null;
-  }
-}
+/**
+ * SQL for Supabase SQL Editor (Postgres):
+ *
+ * CREATE TABLE bakeries (
+ *   id TEXT PRIMARY KEY,
+ *   name TEXT NOT NULL,
+ *   phone TEXT NOT NULL,
+ *   area TEXT NOT NULL,
+ *   approved BOOLEAN NOT NULL DEFAULT false,
+ *   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+ * );
+ *
+ * CREATE TABLE items (
+ *   id TEXT PRIMARY KEY,
+ *   bakery_id TEXT NOT NULL REFERENCES bakeries(id),
+ *   name TEXT NOT NULL,
+ *   price INTEGER NOT NULL,
+ *   quantity INTEGER NOT NULL,
+ *   pickup_time TEXT NOT NULL,
+ *   delivery_available BOOLEAN NOT NULL DEFAULT false,
+ *   category TEXT NOT NULL DEFAULT 'Bakery',
+ *   is_collected BOOLEAN NOT NULL DEFAULT false,
+ *   active BOOLEAN NOT NULL DEFAULT true,
+ *   is_archived BOOLEAN NOT NULL DEFAULT false,
+ *   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+ * );
+ *
+ * CREATE TABLE reservations (
+ *   id TEXT PRIMARY KEY,
+ *   item_id TEXT NOT NULL REFERENCES items(id),
+ *   code TEXT NOT NULL UNIQUE,
+ *   customer_name TEXT NOT NULL,
+ *   customer_phone TEXT NOT NULL,
+ *   status TEXT NOT NULL DEFAULT 'reserved',
+ *   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+ * );
+ *
+ * CREATE TABLE waitlist (
+ *   id TEXT PRIMARY KEY,
+ *   name TEXT NOT NULL,
+ *   email TEXT,
+ *   role TEXT NOT NULL,
+ *   business_name TEXT,
+ *   location TEXT NOT NULL,
+ *   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+ * );
+ *
+ * CREATE TABLE admin_users (
+ *   id TEXT PRIMARY KEY,
+ *   username TEXT NOT NULL UNIQUE,
+ *   password_hash TEXT NOT NULL,
+ *   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+ * );
+ */
