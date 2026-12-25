@@ -14,6 +14,10 @@ import { NextResponse } from 'next/server';
  */
 
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
+ * NOTE: submissions are validated and logged only — nothing is persisted yet.
+ */
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_BODY_BYTES = 8 * 1024;
 
 const LIMITS = {
@@ -84,7 +88,47 @@ export async function POST(request: Request) {
     const email = clean(body.email, LIMITS.email);
     if (typeof body.name === 'string' && body.name.trim().length > LIMITS.name) {
       return badRequest('Please shorten your name.');
+    const raw = await request.text();
+
+    if (raw.length > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        { success: false, error: 'Request is too large.' },
+        { status: 413 },
+      );
     }
+
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(raw);
+    } catch {
+      return badRequest('Invalid request.');
+    }
+    const businessName = clean(body.businessName, LIMITS.businessName);
+    const location = clean(body.location, LIMITS.location);
+
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return badRequest('Invalid request.');
+    }
+
+    const body = parsed as Record<string, unknown>;
+
+    // Honeypot: a hidden field only a bot would fill. Accept every key name the
+    // client forms have used so the trap never silently stops working.
+    const trap = body.hp_token ?? body.website ?? body.honeypot;
+    if (typeof trap === 'string' && trap.trim() !== '') {
+      return NextResponse.json(
+        { success: true, message: 'Thank you for joining.' },
+        { status: 200 },
+      );
+    }
+
+    const role = clean(body.role, 20).toLowerCase();
+    if (!ROLES.includes(role as Role)) {
+      return badRequest('Please select a valid role.');
+    }
+
+    const email = clean(body.email, LIMITS.email);
+    const name = clean(body.name, LIMITS.name);
     const businessName = clean(body.businessName, LIMITS.businessName);
     const location = clean(body.location, LIMITS.location);
 
@@ -106,12 +150,12 @@ export async function POST(request: Request) {
       }
     }
 
-    // No durable destination is wired up yet: for the pilot we log the submission
-    // server-side only (never exposed to the client) and acknowledge it.
-    console.log('Waitlist submission:', {
+    // Here you would normally integrate with Google Sheets, Resend, or Formspree.
+    // For the NightBite pilot landing page, we securely log the waitlist submission.
+    console.log('New Waitlist Submission:', {
       email: email || null,
       role,
-      name: clean(body.name, LIMITS.name) || null,
+      name: name || null,
       businessName: businessName || null,
       location: location || null,
       timestamp: new Date().toISOString(),
@@ -121,7 +165,8 @@ export async function POST(request: Request) {
       success: true,
       message: 'Thank you — you are on the pilot waitlist.',
     });
-  } catch {
+  } catch (error) {
+    console.error('Waitlist submission error:', error);
     return NextResponse.json(
       { success: false, error: 'Internal server error.' },
       { status: 500 },

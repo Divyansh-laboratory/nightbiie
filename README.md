@@ -52,6 +52,7 @@ NightBite is a late-night bakery marketplace connector operating in Ghaziabad as
   npm run lint
   ```
 
+nightbite-v2
 ## API Routes Overview
 
 - `GET /api/trays` — Public active trays (excludes phone numbers)
@@ -62,3 +63,26 @@ NightBite is a late-night bakery marketplace connector operating in Ghaziabad as
 - `PATCH /api/bakery/items/[id]` — Update stock / collect status
 - `POST /api/bakery/close-night` — Archive remaining unsold stock
 - `GET /api/admin/bakeries` — Pilot bakery approval management
+
+### Environment variables
+
+- `NEXT_PUBLIC_SITE_URL` — canonical site URL for SEO metadata, sitemap, and robots (falls back to `VERCEL_URL`, then `http://localhost:3000`).
+- `NEXT_PUBLIC_CONTACT_EMAIL` — contact email shown on the `/contact` page and footer. If unset, the page shows "Reach us through the waitlist form on the homepage." instead of inventing an address.
+
+## Waitlist data note
+
+The waitlist form on the homepage submits to `/api/waitlist`, which currently validates and logs the submission but does **not** persist data until connected to Google Sheets or Resend (see the TODO in `src/app/api/waitlist/route.ts`). No orders or waitlist entries are stored yet — the pilot tracker intentionally stays at "0 / 15", "0 Orders", "— Repeat use" until the pilot is validated.
+
+## Photo Drop-in List
+
+To replace placeholder illustrations and simulated product cards with real bakery imagery during pilot rollout:
+- `src/components/demos/PhoneDemo.tsx`: Replace simulated late-night bakery menu items with actual photography from Ghaziabad partner bakeries.
+- `src/components/demos/MerchantStepper.tsx`: Update onboarding illustrations with real storefront captures.
+- `src/app/page.tsx`: Add hero bakery background imagery if desired.
+
+## Placeholders left
+
+- `src/content.ts` — single source of truth for all site copy.
+- Footer contact email falls back to the homepage waitlist form when `NEXT_PUBLIC_CONTACT_EMAIL` is unset.
+- `src/app/api/waitlist/route.ts` — waitlist storage TODO pending pilot integration.
+
