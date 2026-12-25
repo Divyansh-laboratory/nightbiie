@@ -1,35 +1,36 @@
-import Database from "better-sqlite3";
 import path from "path";
 import fs from "fs";
 
 const DB_PATH = path.join(process.cwd(), "nightbite.db");
 
-let db: Database.Database | null = null;
+let db: any = null;
 
-export function getDb(): Database.Database {
+export function getDb(): any {
   if (db) return db;
 
-  // Check for Supabase env vars first
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-
-  if (supabaseUrl && supabaseKey) {
-    // Supabase client would go here; fallback to SQLite for pilot
-    console.warn("Supabase env vars found but SQLite fallback in use");
+  // If on Vercel, return a mock DB (or handle as needed)
+  if (process.env.VERCEL) {
+    console.warn("Vercel environment: SQLite not available, returning mock DB.");
+    return {
+      pragma: () => {},
+      exec: () => {},
+      prepare: () => ({ all: () => [], get: () => null, run: () => ({ changes: 0 }) }),
+      close: () => {},
+    };
   }
 
   // SQLite fallback
+  const Database = require("better-sqlite3");
   db = new Database(DB_PATH);
   db.pragma("journal_mode = WAL");
   db.pragma("foreign_keys = ON");
 
-  // Initialize schema
   initSchema(db);
 
   return db;
 }
 
-function initSchema(db: Database.Database) {
+function initSchema(db: any) {
   db.exec(`
     CREATE TABLE IF NOT EXISTS bakeries (
       id TEXT PRIMARY KEY,
